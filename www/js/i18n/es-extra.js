@@ -29,7 +29,7 @@ export const GUIDE = [
 <li>Lee las tarjetas de arriba abajo: <b>Maestro del Día</b> (quién eres) → <b>pilar del día</b> (tu «asiento» y las fases de crecimiento) → <b>Cinco Elementos</b> → <b>interacciones</b> → <b>estrellas simbólicas</b> → <b>pilares de la suerte</b>.</li>
 <li>La <b>lectura detallada</b> lo une todo: elementos favorables, perfil de los Diez Dioses, profesión, relaciones, puntos débiles y cómo equilibrarlos.</li></ul>`],
   ['🎓', 'Aprende BaZi paso a paso', `
-<ul><li>Recorre las <a href="#/learn">15 lecciones</a> en orden – cada una se apoya en la anterior. Los diagramas son interactivos: toca elementos, tallos y ramas.</li>
+<ul><li>Recorre las <a href="#/learn">16 lecciones</a> en orden – cada una se apoya en la anterior. Los diagramas son interactivos: toca elementos, tallos y ramas.</li>
 <li>Termina cada lección con <b>«Ponte a prueba»</b>. Una lección cuenta como completada cuando al menos la mitad de las respuestas son correctas.</li>
 <li>Practica unos minutos al día en la pestaña <a href="#/quiz">Cuestionario</a> – cada ronda se genera de nuevo. Empieza por los Cinco Elementos y los tallos, y pasa después a los tallos ocultos y los Diez Dioses.</li>
 <li>Consejo: después de cada lección, busca el tema en tu propia carta.</li>
@@ -38,7 +38,8 @@ export const GUIDE = [
 <ul><li>Empieza con tu <b>carta del día</b>: toca la rueda en la pantalla <a href="#/today">Hoy</a>. Se detiene en el pilar de hoy y muestra estrellas, el tema del día, qué hacer y qué evitar, y tus horas de suerte. Abre <b>«¿Por qué?»</b> para ver las razones del BaZi paso a paso.</li>
 <li><a href="#/today">Hoy</a> muestra también los pilares del día, lo que significa el día para ti, el <b>reloj chino</b> con las horas de suerte de hoy y el <b>almanaque</b> (para qué es propicio el día y qué evitar).</li>
 <li>Activa el <b>consejo del día</b> en la pantalla Hoy para recibir cada día una breve nota sobre su energía.</li>
-<li>La pestaña <a href="#/calendar">Calendario</a> muestra las fechas lunares, los términos solares, las lunas nuevas y llenas y las fiestas. Toca cualquier día para ver sus detalles.</li></ul>`],
+<li>La pestaña <a href="#/calendar">Calendario</a> muestra las fechas lunares, los términos solares, las lunas nuevas y llenas y las fiestas. Toca cualquier día para ver sus detalles. Elige una actividad, como una mudanza, para colorear cada día del mes: bueno, neutral, menos indicado o en choque con tu carta.</li>
+<li>Valora cada día con un toque en <b>¿Qué tal te ha ido hoy?</b>, en la pestaña Hoy. Tras unos días, <a href="#/journal">Mi diario</a> muestra cómo encajan tus días con la tarjeta del día: la mejor forma de comprobar el BaZi por ti mismo.</li></ul>`],
   ['🧭', 'Planifica con antelación', `
 <ul><li><b>Influencias</b> (en cada carta): elige cualquier fecha y hora para ver cómo afectan a la carta sus pilares del año, mes, día y hora – ideal para citas, viajes o decisiones.</li>
 <li><b>El año por delante</b>: el tema del año y los 12 meses con valoraciones y los mejores meses.</li>

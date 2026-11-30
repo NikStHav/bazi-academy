@@ -118,7 +118,7 @@ To test without being charged, add your Google account under *Settings → Licen
 > A built-in guide shows how to get the most out of every feature. Adjustable text size, dark mode, English, German and Spanish.
 >
 > COMPLETELY FREE
-> All 15 lessons, unlimited charts, the 60 day-pillar profiles, the detailed chart reading (core nature, favourable elements, weak spots and how to balance them, career, relationships, current luck phase), compatibility with your ideal match, the year-ahead forecast, life timeline, Chinese clock, almanac planner and lunar calendar – free, without ads or subscription.
+> All 16 lessons, unlimited charts, the 60 day-pillar profiles, the detailed chart reading (core nature, favourable elements, weak spots and how to balance them, career, relationships, current luck phase), compatibility with your ideal match, the year-ahead forecast, life timeline, Chinese clock, almanac planner and lunar calendar – free, without ads or subscription.
 >
 > PRIVATE BY DESIGN
 > Works completely offline. No account, no ads, no tracking. Your birth data never leaves your phone.
@@ -128,7 +128,7 @@ To test without being charged, add your Google account under *Settings → Licen
 **Graphics** (in `resources/`):
 - App icon 512×512: `play-icon-512.png`
 - Feature graphic 1024×500: `feature-graphic.png`
-- Phone screenshots: ready in `store-screenshots/en/android-phone/` (1080×1920). Google Play allows 8 phone screenshots: upload `1-day-card` to `8-compatibility` in order (leave out `9-life-timeline`).
+- Phone screenshots: ready in `store-screenshots/en/android-phone/` (1080×1920). Google Play allows 8 phone screenshots: upload `1-day-card` to `8-compatibility` in order (leave out `9-day-journal`).
 
 ### App content (Policy section)
 
@@ -212,7 +212,7 @@ In Play Console → *Grow users → Store presence → Main store listing* → *
 > Eine eingebaute Anleitung zeigt, wie du jede Funktion optimal nutzt. Einstellbare Textgröße, dunkler Modus, Deutsch, Englisch und Spanisch.
 >
 > KOMPLETT KOSTENLOS
-> Alle 15 Lektionen, unbegrenzte Horoskope, die 60 Tagessäulen-Profile, die ausführliche Deutung (Wesenskern, günstige Elemente, Schwachstellen und ihr Ausgleich, Beruf, Beziehungen, aktuelle Glücksphase), Kompatibilität mit deinem idealen Partner, Jahresvorschau, Lebenszeitleiste, Chinesische Uhr, Almanach-Planer und Mondkalender – kostenlos, ohne Werbung und ohne Abo.
+> Alle 16 Lektionen, unbegrenzte Horoskope, die 60 Tagessäulen-Profile, die ausführliche Deutung (Wesenskern, günstige Elemente, Schwachstellen und ihr Ausgleich, Beruf, Beziehungen, aktuelle Glücksphase), Kompatibilität mit deinem idealen Partner, Jahresvorschau, Lebenszeitleiste, Chinesische Uhr, Almanach-Planer und Mondkalender – kostenlos, ohne Werbung und ohne Abo.
 >
 > PRIVAT VON ANFANG AN
 > Funktioniert komplett offline. Kein Konto, keine Werbung, kein Tracking. Deine Geburtsdaten verlassen nie dein Handy.
@@ -234,7 +234,7 @@ In Play Console → *Main store listing* → **Manage translations → Add your 
 > Descubre paso a paso el BaZi (八字), los Cuatro Pilares del Destino, uno de los grandes sistemas clásicos de la astrología china.
 >
 > APRENDE
-> 15 lecciones claras te llevan de los fundamentos al análisis real de una carta:
+> 16 lecciones claras te llevan de los fundamentos al análisis real de una carta:
 > • El Yin y el Yang y los Cinco Elementos (Madera, Fuego, Tierra, Metal, Agua)
 > • Los 10 Tallos Celestiales y las 12 Ramas Terrestres
 > • El ciclo de los 60 Jiazi y el calendario solar (términos solares)

@@ -35,7 +35,7 @@ App Store Connect → your app → **Monetization → In-App Purchases** → **+
 - Type: **Non-Consumable** · Reference name: `Premium` · Product ID: **`bazi_premium`** (must match `www/js/premium.js`)
 - Price: **€2.99** (choose the price point; Apple converts it for other countries)
 - Localization (English): Display name `BaZi Academy Premium`, description `All lessons, unlimited charts and detailed chart readings.`
-- Review information: a screenshot of the Premium screen (take a new one if you re-enable Premium) and the note: *“Unlocks lessons 8–15, unlimited chart calculations (5 are free), the detailed chart reading, the full compatibility analysis and the almanac planner.”*
+- Review information: a screenshot of the Premium screen (take a new one if you re-enable Premium) and the note: *“Unlocks lessons 8–16, unlimited chart calculations (5 are free), the detailed chart reading, the full compatibility analysis and the almanac planner.”*
 - Make sure *Family Sharing* is set as you like (on is customer-friendly).
 - When you submit the first app version, **add the in-app purchase to that version** (section *In-App Purchases and Subscriptions* on the version page). The first IAP must be reviewed together with an app version.
 
@@ -77,7 +77,7 @@ Put your contact email into `docs/index.html` and `docs/privacy.html`, then enab
 Free GitHub Pages needs a public repository; otherwise host these two pages elsewhere.
 
 **Promotional text** (≤170, can be changed anytime):
-> Understand the Four Pillars of Destiny step by step: 15 lessons, an accurate chart calculator, 60 day-pillar profiles, a lunar calendar and quizzes. Free and private.
+> Understand the Four Pillars of Destiny step by step: 16 lessons, an accurate chart calculator, 60 day-pillar profiles, a lunar calendar and quizzes. Free and private.
 
 **Description:** use the full description from `PLAY_STORE.md`. It works unchanged.
 
@@ -119,7 +119,7 @@ App Store Connect → your app → *App Information* → **Localizable Informati
 | Privacy Policy URL | `https://baziacademy.app/datenschutz.html` |
 
 **Promotional text:**
-> Die Vier Säulen des Schicksals Schritt für Schritt verstehen: 15 Lektionen, genauer Rechner, 60 Tagessäulen-Profile, Mondkalender und Quizze. Kostenlos und privat.
+> Die Vier Säulen des Schicksals Schritt für Schritt verstehen: 16 Lektionen, genauer Rechner, 60 Tagessäulen-Profile, Mondkalender und Quizze. Kostenlos und privat.
 
 **Description:** use the German full description from `PLAY_STORE.md`. Screenshots: `store-screenshots/de/ios-6.9in/`.
 
@@ -135,6 +135,6 @@ App Store Connect → your app → *App Information* → **Localizable Informati
 | Privacy Policy URL | `https://baziacademy.app/privacidad.html` |
 
 **Promotional text:**
-> Entiende paso a paso los Cuatro Pilares del Destino: 15 lecciones, calculadora precisa, 60 perfiles de pilares del día, calendario lunar y cuestionarios. Gratis.
+> Entiende paso a paso los Cuatro Pilares del Destino: 16 lecciones, calculadora precisa, 60 perfiles de pilares del día, calendario lunar y cuestionarios. Gratis.
 
 **Description:** use the Spanish full description from `PLAY_STORE.md`. Screenshots: `store-screenshots/es/ios-6.9in/`.

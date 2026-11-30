@@ -13,7 +13,7 @@ const EN = [
 <li>Read the cards from top to bottom: <b>Day Master</b> (who you are) → <b>day pillar</b> (your “seat” and growth stages) → <b>Five Elements</b> → <b>interactions</b> → <b>symbolic stars</b> → <b>luck pillars</b>.</li>
 <li>The <b>detailed reading</b> ties it together: favourable elements, Ten Gods profile, career, relationships, weak spots and how to balance them.</li></ul>`],
   ['🎓', 'Learn BaZi step by step', `
-<ul><li>Work through the <a href="#/learn">15 lessons</a> in order – each builds on the previous one. The diagrams are interactive: tap elements, stems and branches.</li>
+<ul><li>Work through the <a href="#/learn">16 lessons</a> in order – each builds on the previous one. The diagrams are interactive: tap elements, stems and branches.</li>
 <li>Finish each lesson with <b>“Check yourself”</b>. A lesson counts as completed when at least half the answers are right.</li>
 <li>Practise a few minutes a day in the <a href="#/quiz">Quiz</a> tab – every round is newly generated. Start with Five Elements and Stems, then move to Hidden Stems and Ten Gods.</li>
 <li>Tip: after each lesson, look for the topic in your own chart.</li>
@@ -22,7 +22,8 @@ const EN = [
 <ul><li>Start with your <b>day card</b>: tap the wheel on the <a href="#/today">Today</a> screen. It stops on today’s pillar and shows stars, the theme of the day, what to do and avoid, and your lucky hours. Open <b>“Why?”</b> to see the BaZi reasons step by step.</li>
 <li><a href="#/today">Today</a> also shows the day’s pillars, what the day means for you, the <b>Chinese clock</b> with today’s lucky hours, and the <b>almanac</b> (what the day suits and what to avoid).</li>
 <li>Turn on the <b>daily tip</b> on the Today screen to get a short note about each day’s energy.</li>
-<li>The <a href="#/calendar">Calendar</a> tab shows lunar dates, solar terms, new and full moons and festivals. Tap any day for its details.</li></ul>`],
+<li>The <a href="#/calendar">Calendar</a> tab shows lunar dates, solar terms, new and full moons and festivals. Tap any day for its details. Choose an activity such as moving house to colour every day of the month: good, neutral, less suited or clashing with your chart.</li>
+<li>Rate each day with one tap under <b>How did today go?</b> on the Today screen. After a few days, <a href="#/journal">My journal</a> shows how your days compare with the day card – the best way to test BaZi for yourself.</li></ul>`],
   ['🧭', 'Plan ahead', `
 <ul><li><b>Influences</b> (on every chart): pick any date and time to see how its year, month, day and hour pillars affect the chart – ideal for appointments, travel or decisions.</li>
 <li><b>Year ahead</b>: the theme of the year and all 12 months with ratings and best months.</li>
@@ -59,7 +60,7 @@ const DE = [
 <li>Lies die Karten von oben nach unten: <b>Tagesmeister</b> (wer du bist) → <b>Tagessäule</b> (dein „Sitz“ und die Wachstumsphasen) → <b>Fünf Elemente</b> → <b>Wechselwirkungen</b> → <b>Symbolsterne</b> → <b>Glückssäulen</b>.</li>
 <li>Die <b>ausführliche Deutung</b> fügt alles zusammen: günstige Elemente, Zehn-Götter-Profil, Beruf, Beziehungen, Schwachstellen und ihr Ausgleich.</li></ul>`],
   ['🎓', 'BaZi Schritt für Schritt lernen', `
-<ul><li>Arbeite die <a href="#/learn">15 Lektionen</a> der Reihe nach durch – jede baut auf der vorherigen auf. Die Grafiken sind interaktiv: Tippe auf Elemente, Stämme und Zweige.</li>
+<ul><li>Arbeite die <a href="#/learn">16 Lektionen</a> der Reihe nach durch – jede baut auf der vorherigen auf. Die Grafiken sind interaktiv: Tippe auf Elemente, Stämme und Zweige.</li>
 <li>Schließe jede Lektion mit <b>„Teste dich“</b> ab. Eine Lektion gilt als abgeschlossen, wenn mindestens die Hälfte der Antworten stimmt.</li>
 <li>Übe täglich ein paar Minuten im Tab <a href="#/quiz">Quiz</a> – jede Runde wird neu erzeugt. Beginne mit den Fünf Elementen und Stämmen, dann folgen verborgene Stämme und Zehn Götter.</li>
 <li>Tipp: Suche nach jeder Lektion das Thema in deinem eigenen Horoskop.</li>
@@ -68,7 +69,8 @@ const DE = [
 <ul><li>Beginne mit deiner <b>Tageskarte</b>: Tippe auf dem <a href="#/today">Heute</a>-Bildschirm auf das Rad. Es hält auf der heutigen Säule und zeigt Sterne, das Thema des Tages, was du tun und lassen solltest, und deine Glücksstunden. Öffne <b>„Warum?“</b>, um die BaZi-Gründe Schritt für Schritt zu sehen.</li>
 <li><a href="#/today">Heute</a> zeigt außerdem die Säulen des Tages, was der Tag für dich bedeutet, die <b>Chinesische Uhr</b> mit den heutigen Glücksstunden und den <b>Almanach</b> (wofür sich der Tag eignet und was du meiden solltest).</li>
 <li>Schalte auf dem Heute-Bildschirm den <b>Tagestipp</b> ein, um jeden Tag eine kurze Notiz zur Tagesenergie zu bekommen.</li>
-<li>Der Tab <a href="#/calendar">Kalender</a> zeigt Monddaten, Solarterme, Neu- und Vollmonde sowie Feste. Tippe auf einen Tag für Details.</li></ul>`],
+<li>Der Tab <a href="#/calendar">Kalender</a> zeigt Monddaten, Solarterme, Neu- und Vollmonde sowie Feste. Tippe auf einen Tag für Details. Wähle eine Tätigkeit wie Umzug, um jeden Tag des Monats einzufärben: gut, neutral, weniger geeignet oder im Zusammenstoß mit deinem Horoskop.</li>
+<li>Bewerte jeden Tag mit einem Tipp unter <b>Wie war dein Tag?</b> im Tab Heute. Nach einigen Tagen zeigt <a href="#/journal">Mein Tagebuch</a>, wie deine Tage zur Tageskarte passen – der beste Weg, BaZi selbst zu prüfen.</li></ul>`],
   ['🧭', 'Vorausplanen', `
 <ul><li><b>Einflüsse</b> (bei jedem Horoskop): Wähle ein beliebiges Datum mit Uhrzeit und sieh, wie Jahres-, Monats-, Tages- und Stundensäule auf das Horoskop wirken – ideal für Termine, Reisen oder Entscheidungen.</li>
 <li><b>Jahresvorschau</b>: das Thema des Jahres und alle 12 Monate mit Bewertung und besten Monaten.</li>

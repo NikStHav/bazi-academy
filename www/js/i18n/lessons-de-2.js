@@ -1,4 +1,4 @@
-// Lektionen 8–15 (Deutsch)
+// Lektionen 8–16 (Deutsch)
 export const LESSONS_2 = [
   {
     id: 'hidden', title: 'Verborgene Stämme', zh: '藏干', level: 'Core',

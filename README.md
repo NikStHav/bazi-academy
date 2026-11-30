@@ -4,7 +4,7 @@ An offline app for Android and iPhone for learning Chinese astrology according t
 
 ## Features
 
-- **Learn**: 15 lessons from the basics to analysis: Yin/Yang, the Five Elements, the 10 Heavenly Stems, the 12 Earthly Branches, the 60 Jiazi cycle, building the pillars, hidden stems, the Day Master, the Ten Gods, seasonal strength, branch interactions, luck pillars, and symbolic stars and the useful god. Lessons include interactive diagrams and a short quiz each.
+- **Learn**: 16 lessons from the basics to analysis: Yin/Yang, the Five Elements, the 10 Heavenly Stems, the 12 Earthly Branches, the 60 Jiazi cycle, building the pillars, hidden stems, the Day Master, the Ten Gods, seasonal strength, branch interactions, luck pillars, and symbolic stars and the useful god. Lessons include interactive diagrams and a short quiz each.
 - **Chart**: a full Four Pillars calculator:
   - birthplace search (offline list of 25,000+ cities, GeoNames CC BY 4.0) that sets the historical time zone, daylight saving time and true solar time automatically
   - year and month pillars from the real solar terms (sun longitude, Li Chun as the start of the year)
@@ -109,7 +109,7 @@ See **[PLAY_STORE.md](PLAY_STORE.md)** for publishing on Google Play.
 The same app also runs in the browser as a free "shop window" for the store apps:
 
 - `npm run build:web` builds `dist/site/`: the pages from `docs/` at the root and the web app under `app/`.
-- In the web build `WEB_BUILD = true`: lessons 8–15, the detailed reading, the full compatibility analysis,
+- In the web build `WEB_BUILD = true`: lessons 8–16, the detailed reading, the full compatibility analysis,
   the year forecast and the almanac planner show "available in the app" cards; there are no notifications.
 - A generated service worker (`app/sw.js`) makes it work offline and installable ("Add to home screen").
 - Store links: fill in `www/js/store-links.js` once the apps are live (until then the cards say "coming soon").

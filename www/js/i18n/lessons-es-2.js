@@ -1,4 +1,4 @@
-// Lecciones 8–15 (español)
+// Lecciones 8–16 (español)
 export const LESSONS_2 = [
   {
     id: 'hidden', title: 'Los tallos ocultos', zh: '藏干', level: 'Core',
