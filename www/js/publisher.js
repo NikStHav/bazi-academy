@@ -8,5 +8,5 @@ export const PUBLISHER = {
   register: 'Amtsgericht Bad Homburg v. d. Höhe, HRB 15492', // TODO after the seat moves: Amtsgericht Darmstadt + new HRB number
   email: 'support@baziacademy.app',
   phone: '',   // optional
-  vatId: '',   // USt-IdNr., if the company has one
+  vatId: 'DE345104874', // USt-IdNr. (VAT ID) of NSH Holding GmbH
 };
