@@ -26,6 +26,7 @@ import { MONTH_TEXT } from './forecast.js';
 import { dayPillarProfile } from './daypillars.js';
 import { stageOf } from './stages.js';
 import { nayinOf } from './nayin.js';
+import { linkTerms } from './term-links.js';
 import { GUIDE } from './guide.js';
 import { lessonRound } from './lesson-quiz.js';
 import { elementsCycleHtml, yinYangHtml, stemPicturesHtml, branchWheelHtml, relationsHtml, relListHtml, threeLifeHtml, lifeStagesHtml, stemPictureHtml, bindDiagrams, bindRelations, bindLife } from './diagrams.js';
@@ -178,7 +179,16 @@ function glossarySheet(id) {
     <h2 style="margin:6px 0 4px">${esc(g.term)}</h2><p><b>${esc(g.short)}</b></p><p>${g.text}</p>
     <p class="small">${l ? `<a href="#/lesson/${l.id}">📘 ${t('Open the lesson')}: ${esc(l.title)} ›</a><br>` : ''}<a href="#/glossary">📖 ${t('All terms')} ›</a></p>`;
 }
+// One-time hint for the dotted, tappable terms.
+function showTermHint() {
+  if (document.querySelector('.term-hint')) return;
+  document.body.insertAdjacentHTML('beforeend', `<div class="term-hint" role="status">💡 ${t('Words with a dotted line can be tapped for a short explanation.')} <button type="button">${t('Got it')}</button></div>`);
+  document.querySelector('.term-hint button').onclick = hideTermHint;
+}
+function hideTermHint() { document.querySelector('.term-hint')?.remove(); if (!state.settings.termHint) { state.settings.termHint = true; save('settings'); } }
+document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('term-dot')) { e.preventDefault(); e.target.click(); } });
 document.addEventListener('click', (e) => {
+  if (e.target.closest('.term-dot')) hideTermHint();
   const term = e.target.closest('[data-term]');
   if (term && !term.closest('.gl-list')) { e.preventDefault(); openSheet(glossarySheet(term.dataset.term)); return; }
 });
@@ -1745,6 +1755,7 @@ function router() {
   document.body.classList.toggle('on-about', name === 'about');
   document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('active', a.dataset.tab === tab));
   (routes[name] || routes.today)(arg ? decodeURIComponent(arg) : undefined);
+  if (!['glossary', 'quiz', 'welcome'].includes(name) && linkTerms(view) && !state.settings.termHint) showTermHint();
   if (WEB_BUILD && name !== 'welcome') view.insertAdjacentHTML('beforeend', webFooter());
   view.scrollTop = 0;
 }

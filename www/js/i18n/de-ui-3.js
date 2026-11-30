@@ -532,4 +532,6 @@ export const UI_3 = {
   "New": "Neu",
   "All ({n})": "Alle ({n})",
   "Match": "Partner",
+  "Got it": "Verstanden",
+  "Words with a dotted line can be tapped for a short explanation.": "Wörter mit gepunkteter Linie kannst du antippen – dann erscheint eine kurze Erklärung.",
 };
