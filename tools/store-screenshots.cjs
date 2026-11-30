@@ -6,7 +6,8 @@ const out = process.argv[2];
 if (!out) { console.error('Usage: node tools/store-screenshots.cjs <output folder> [langs]'); process.exit(1); }
 const SETS = [['ios-6.9in', 440, 956], ['ios-6.5in', 414, 896], ['android-phone', 360, 640]];
 // [file, route, element to scroll to, optional action before the shot]
-const SHOTS = [
+// Google Play (8 phone screenshots).
+const SHOTS_PLAY = [
   ['1-day-card', '#/today', (d) => d.querySelector('#daycard')],
   ['2-chart', '#/chart', null],
   ['3-elements', '#/chart', (d) => d.querySelector('.ctabs'), async (p) => { await p.click('.ctabs [data-ctab-btn="elements"]'); }],
@@ -16,6 +17,27 @@ const SHOTS = [
   ['7-date-finder', '#/calendar', null, async (p) => { await p.click('[data-calact="moving"]'); }],
   ['8-compatibility', '#/match/a', (d) => d.querySelector('.ring')?.closest('.card')],
   ['9-day-journal', '#/journal', null],
+];
+// Answers the first question of a lesson quiz correctly (reloads until the first tap is right) – shows the explanation.
+const answerRight = async (p) => {
+  for (let k = 0; k < 15; k++) {
+    await p.click('#lq-body .q-opt'); await p.waitForTimeout(150);
+    if (await p.$('#lq-body .q-opt.right:not(.wrong)') && !(await p.$('#lq-body .q-opt.wrong'))) return;
+    await p.reload(); await p.waitForTimeout(400); await p.evaluate(() => document.querySelector('#lq-body')?.scrollIntoView({ block: 'start' }));
+  }
+};
+// App Store (10 screenshots): learning first – Apple reviews astrology apps for their own substance (guideline 4.3).
+const SHOTS_IOS = [
+  ['01-learn', '#/learn', null],
+  ['02-lesson-three-harmony', '#/lesson/interactions', (d) => d.querySelector('.dg-life')],
+  ['03-lesson-quiz', '#/lesson/elements', (d) => d.querySelector('#lq-body')?.closest('.card'), answerRight],
+  ['04-quiz', '#/quiz', null],
+  ['05-glossary', '#/chart', null, async (p) => { await p.click('[data-term="tengods"]'); }],
+  ['06-lesson-growth-stages', '#/lesson/lifestages', (d) => d.querySelector('.dg-stages .dg-pic')],
+  ['07-chart', '#/chart', null],
+  ['08-pillars-plain-words', '#/chart', (d) => d.querySelector('.pl-lines')?.closest('.card'), async (p) => { await p.click('.ctabs [data-ctab-btn="chart"]'); }],
+  ['09-day-card', '#/today', (d) => d.querySelector('#daycard')],
+  ['10-day-journal', '#/journal', null],
 ];
 (async () => {
   const b = await chromium.launch();
@@ -34,11 +56,13 @@ const SHOTS = [
         { id: 'b', name: l === 'es' ? 'Mateo' : 'Jonas', mine: false, group: 'partner', input: { year: 1989, month: 11, day: 2, hour: 22, minute: 15, tzOffset: 1, gender: 'm' } }])); }, lang);
     const p = await ctx.newPage();
     const dirPath = `${out}/${lang}/${dir}`; fs.mkdirSync(dirPath, { recursive: true });
-    for (const [n, r, sel, act] of SHOTS) {
+    for (const [n, r, sel, act] of dir.startsWith('ios') ? SHOTS_IOS : SHOTS_PLAY) {
       await p.goto('http://localhost:8097/index.html' + r); await p.waitForTimeout(400);
+      if (sel) await p.evaluate(`(${sel.toString()})(document)?.scrollIntoView({ block: 'start' })`);
       if (act) { await act(p); await p.waitForTimeout(300); }
       if (sel) await p.evaluate(`(${sel.toString()})(document)?.scrollIntoView({ block: 'start' })`);
-      if (n === '1-day-card') await p.evaluate(() => { // keep the wheel and the start of the result in view
+      if (/pillars-plain/.test(n)) await p.evaluate(() => { const v = document.getElementById('view'); (v.scrollHeight > v.clientHeight ? v : document.scrollingElement).scrollBy(0, -64); });
+      if (n === '1-day-card' || n === '09-day-card') await p.evaluate(() => { // keep the wheel and the start of the result in view
         const r = document.querySelector('.dc-title').getBoundingClientRect(), need = r.bottom + 90 - innerHeight;
         if (need > 0) scrollBy(0, need);
       });

@@ -84,7 +84,18 @@ Free GitHub Pages needs a public repository; otherwise host these two pages else
 **Screenshots**: ready in `store-screenshots/en/` (German: `store-screenshots/de/`):
 - `ios-6.9in/` (1320×2868): upload for the **6.9" iPhone** display size (required). Apple scales them down for smaller iPhones.
 - `ios-6.5in/` (1242×2688): only if App Store Connect asks for 6.5".
-Upload all 9 in order, starting with the day card (`1-day-card.png`). The app is iPhone-only, so no iPad screenshots are needed.
+Upload all 10 in order (`01-learn.png` to `10-day-journal.png`). The App Store set is deliberately learning-first – lessons, interactive diagrams, lesson quiz, quiz overview and glossary come before the chart and the day card – because Apple reviews astrology apps for their own substance (guideline 4.3). The app is iPhone-only, so no iPad screenshots are needed.
+
+1. `01-learn` – the course, grouped by level, with progress
+2. `02-lesson-three-harmony` – interactive lesson picture
+3. `03-lesson-quiz` – the quiz at the end of every lesson
+4. `04-quiz` – quiz per lesson and endless practice
+5. `05-glossary` – every term explained in plain words
+6. `06-lesson-growth-stages` – advanced lesson with the wheel of the twelve stages
+7. `07-chart` – the calculated chart (detailed view)
+8. `08-pillars-plain-words` – each pillar explained
+9. `09-day-card` – the day card
+10. `10-day-journal` – rate your days and compare them with the day card
 
 ## 8. App Privacy, age rating, compliance
 
