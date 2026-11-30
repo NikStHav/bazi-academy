@@ -11,6 +11,8 @@ function detect() {
   const forced = globalThis.process?.env?.BAZI_LANG || globalThis.__BAZI_LANG;
   if (forced && LANGS[forced]) return forced;
   const s = stored(); if (s) return s;
+  // Coming from the website in a chosen language (…/app/index.html?lang=de): remember that choice.
+  try { const u = new URLSearchParams(globalThis.location?.search || '').get('lang'); if (u && LANGS[u]) { globalThis.localStorage?.setItem(KEY, u); return u; } } catch { /* ignore */ }
   const nav = String(globalThis.navigator?.languages?.[0] || globalThis.navigator?.language || 'en').toLowerCase();
   const code = nav.slice(0, 2);
   return LANGS[code] ? code : 'en';
