@@ -271,6 +271,7 @@ function viewToggleHtml() {
 }
 document.addEventListener('click', (e) => {
   if (e.target.closest('[data-jumpread]')) { view.querySelector('.reading .tip')?.closest('details')?.setAttribute('open', ''); view.querySelector('.reading .tip')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  const gt = e.target.closest('[data-goctab]'); if (gt) { chartTab = gt.dataset.goctab; return; }
   const tb = e.target.closest('[data-ctab-btn]');
   if (tb) { chartTab = tb.dataset.ctabBtn; view.querySelectorAll('[data-ctab]').forEach((x) => { x.hidden = x.dataset.ctab !== chartTab; });
     view.querySelectorAll('.ctabs [data-ctab-btn]').forEach((x) => x.classList.toggle('on', x.dataset.ctabBtn === chartTab));
@@ -586,6 +587,9 @@ const routes = {
     }
     view.innerHTML = `<article class="lesson-body"><div class="lvl small" style="color:var(--gold)">${t('LESSON {n}', { n: idx + 1 })} · ${t(l.level).toUpperCase()}</div>
       <h2>${l.title} <span style="font-family:var(--serif);color:var(--accent)">${l.zh}</span></h2>${l.body}</article>
+      ${['yinyang', 'jiazi'].includes(l.id) ? '' : (() => { const mineC = state.charts.find((c) => c.mine); const tab = { elements: 'elements', luck: 'luck' }[l.id] || 'chart';
+        return mineC ? `<a class="card premium-banner" href="#/chart" data-goctab="${tab}"><span class="pb-icon">👀</span><span><b>${t('See it in your own chart')}</b><br><span class="small">${t('Find what you just learned in your own chart.')}</span></span><span class="pb-go">›</span></a>`
+          : `<a class="card premium-banner" href="#/chart"><span class="pb-icon">👀</span><span><b>${t('See it in your own chart')}</b><br><span class="small">${t('Calculate your chart – then you can find all of this in it.')}</span></span><span class="pb-go">›</span></a>`; })()}
       ${(() => { const terms = GLOSSARY.filter((g) => g.lesson === l.id); return terms.length ? `<div class="card"><h3 style="margin-top:0">📖 ${t('Terms in this lesson')}</h3><div class="chips">${terms.map((g) => `<button type="button" class="chip" data-term="${g.id}"><span style="font-family:var(--serif)">${g.zh}</span> ${esc(g.term)}</button>`).join('')}</div></div>` : ''; })()}
       <div class="card" id="lq"><h3 style="margin-top:0">${t("Check yourself")}</h3><div id="lq-body"></div></div>
       <div class="row">${idx > 0 ? `<a class="btn secondary" href="#/lesson/${LESSONS[idx - 1].id}">${t("‹ Previous")}</a>` : ''}
@@ -607,8 +611,8 @@ const routes = {
       if (!entry) return go('#/chart');
       setTitle(entry.name || t('Chart'), !own);
       const others = state.charts.length - 1;
-      view.innerHTML = `<div class="row chart-nav"><a class="btn secondary" href="#/chart/new">＋ ${t('New chart')}</a>${others > 0 || !entry.mine
-        ? `<a class="btn secondary" href="#/chart/all">👥 ${t('All charts ({n})', { n: state.charts.length })}</a>` : ''}</div>` + chartHtml(entry);
+      view.innerHTML = `<div class="row chart-nav"><a class="btn secondary" href="#/chart/new" aria-label="${t('New chart')}">＋ ${t('New')}</a>${others > 0 || !entry.mine
+        ? `<a class="btn secondary" href="#/chart/all">👥 ${t('All ({n})', { n: state.charts.length })}</a>` : ''}<a class="btn secondary" href="#/match" aria-label="${t('Compatibility')}">♥ ${t('Match')}</a></div>` + chartHtml(entry);
       scrollLuckNow();
       bindPaywall();
       $('#del-chart').onclick = () => { if (confirm(t('Delete this chart?'))) { state.charts = state.charts.filter((c) => c.id !== id); save('charts'); go('#/chart', true); } };
@@ -748,7 +752,7 @@ const routes = {
         <p><span class="officer r-${alm.officer.rating}">${alm.officer.zh}</span> <b>${t('{name} day', { name: alm.officer.name })}</b> – ${RATING_LABEL[alm.officer.rating]}<br>
         <span class="small"><b>${t("Good for:")}</b> ${alm.officer.good}</span></p>
         <p class="small" style="margin-bottom:0"><b>${t('Lucky hours today:')}</b> ${luckyH.map((x) => `${x.range} ${BRANCHES[x.branch].animal}`).join(' · ') || '–'}</p></div>
-      ${myC ? `<div class="card"><h3 style="margin-top:0">${t('Your elements in daily life')}</h3>${elementLifeHtml(myC, true)}</div>` : ''}
+
       ${journalCardHtml(now)}
       <details class="today-more" id="today-more" ${moreOpen ? 'open' : ''}><summary class="card more-sum"><span><b>${t('More about today')}</b><br>
         <span class="small muted">${t('Pillars of the day, Chinese clock, almanac, solar term and more')}</span></span></summary>
@@ -808,7 +812,7 @@ const routes = {
         ${isP ? `<h4>${t("Day Masters that suit you")}</h4><div class="stem-row">${im.stems.map(stem).join('')}</div>
           <h4>${t('Zodiac animals that harmonise with your year ({animal})', { animal: BRANCHES[me.pillars.year.branch].animal })}</h4><ul>${im.bestAnimals.map(animal).join('')}</ul>
           <h4>${t("Be careful with")}</h4><ul>${im.avoidAnimals.map(animal).join('')}</ul>
-          <h4>${t("Ideal spouse-palace branches")}</h4><p class="small">${t('Partners whose <b>day</b> branch is {list} harmonise with your spouse palace {b}.', { list: im.bestDayBranches.map((x) => `${BRANCHES[x.branch].zh} ${BRANCHES[x.branch].animal}`).join(', '), b: BRANCHES[me.pillars.day.branch].zh })}</p>
+          <h4>${t('Best day animal for a partner')}</h4><p class="small">${t('Partners whose <b>day</b> branch is {list} harmonise with your spouse palace {b}.', { list: im.bestDayBranches.map((x) => `${BRANCHES[x.branch].zh} ${BRANCHES[x.branch].animal}`).join(', '), b: BRANCHES[me.pillars.day.branch].zh })}</p>
           <h4>${t("Elements a partner should bring")}</h4><p class="small">${im.favourable.map((e) => `<b class="tx-${e}">${ELEMENTS[e].zh} ${ELEMENTS[e].name}</b>`).join(', ')} – ${t('your favourable elements. Someone strong in them naturally balances you.')}</p>
           <p class="small muted">${t("Use this as inspiration, not a filter – chemistry, values and kindness matter most.")}</p>`
         : `<div class="teaser"><h4>${t("🔒 Day Masters that suit you")}</h4><h4>${t('🔒 Best and difficult zodiac animals (with birth years)')}</h4><h4>${t("🔒 Ideal spouse-palace branches")}</h4><h4>${t("🔒 Elements a partner should bring")}</h4></div>`}</div>`;
@@ -1145,8 +1149,22 @@ const routes = {
   },
 
   about() {
-    setTitle(t('About'), true);
-    view.innerHTML = `<div class="card"><h2 style="margin-top:0">${t('Support')}</h2>
+    setTitle(t('Settings & info'), true);
+    view.innerHTML = `<div class="card"><h2 style="margin-top:0">${t('Settings')}</h2>
+      <h3 style="margin-top:0">${t('Language')}</h3>
+      <select id="lang-sel"><option value="auto" ${langSetting() === 'auto' ? 'selected' : ''}>${t('Automatic (phone language)')}</option>${Object.entries(LANGS).map(([k, v]) => `<option value="${k}" ${langSetting() === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
+      <h3>${t('Appearance')}</h3>
+      ${segHtml('th-sel', 'theme', THEMES(), state.settings.theme || 'auto')}
+      <h3>${t('Text size')}</h3>
+      <div class="seg" id="ts-sel">${[['1', t('Normal')], ['1.15', t('Large')], ['1.3', t('Extra large')]].map(([v, n]) => `<button type="button" data-ts="${v}" class="${String(state.settings.textSize || 1) === v ? 'on' : ''}">${n}</button>`).join('')}</div>
+</div>
+      <div class="card">      <h3 style="margin-top:0">${t("Backup & new phone")}</h3>
+      <p class="small">${t('Your charts and progress live only on this phone. Save a backup file (e.g. to Google Drive, iCloud or email) and import it on your new phone.')}</p>
+      <div class="row" style="margin-bottom:10px"><button class="btn secondary" id="bk-export">${t("⇪ Export")}</button><button class="btn secondary" id="bk-import">${t("⇩ Import")}</button></div>
+      <input type="file" id="bk-file" accept=".json,application/json" hidden>
+      <p><a class="btn secondary block" href="#/guide">🧭 ${t('How to use the app')}</a></p>
+</div>
+      <div class="card"><h2 style="margin-top:0">${t('Support')}</h2>
       <p class="small">${t('Questions, ideas or a problem? Write to us – we read every message.')}</p>
       <a class="btn block mail-btn" href="${supportMailto()}">✉️ ${esc(PUBLISHER.email)}</a>
       <p class="small muted" style="margin-bottom:0">${t('Your app version and language are added to the email so we can help faster. No other data is sent.')}</p></div>
@@ -1160,17 +1178,6 @@ const routes = {
       <p class="small">${t("The app works offline. Birth data, charts and progress are stored only on your device. Nothing is sent to a server, and there is no tracking or advertising.")}</p>
       <h3>${t("Disclaimer")}</h3>
       <p class="small">${t("BaZi is a traditional cultural system. The content is for education and entertainment and is no substitute for professional medical, legal, financial or psychological advice.")}</p>
-      <h3>${t("Backup & new phone")}</h3>
-      <p class="small">${t('Your charts and progress live only on this phone. Save a backup file (e.g. to Google Drive, iCloud or email) and import it on your new phone.')}</p>
-      <div class="row" style="margin-bottom:10px"><button class="btn secondary" id="bk-export">${t("⇪ Export")}</button><button class="btn secondary" id="bk-import">${t("⇩ Import")}</button></div>
-      <input type="file" id="bk-file" accept=".json,application/json" hidden>
-      <p><a class="btn secondary block" href="#/guide">🧭 ${t('How to use the app')}</a></p>
-      <h3>${t('Appearance')}</h3>
-      ${segHtml('th-sel', 'theme', THEMES(), state.settings.theme || 'auto')}
-      <h3>${t('Text size')}</h3>
-      <div class="seg" id="ts-sel">${[['1', t('Normal')], ['1.15', t('Large')], ['1.3', t('Extra large')]].map(([v, n]) => `<button type="button" data-ts="${v}" class="${String(state.settings.textSize || 1) === v ? 'on' : ''}">${n}</button>`).join('')}</div>
-      <h3>${t('Language')}</h3>
-      <select id="lang-sel"><option value="auto" ${langSetting() === 'auto' ? 'selected' : ''}>${t('Automatic (phone language)')}</option>${Object.entries(LANGS).map(([k, v]) => `<option value="${k}" ${langSetting() === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
       ${premium.WEB ? `<h3>${t('Get the app')}</h3><p class="small">${t('The app adds all lessons, unlimited charts, detailed readings, reminders and works offline.')}</p>${storeButtons()}` : ''}
       ${premium.FREE_APP || premium.WEB ? '' : `<h3>${t("Premium")}</h3>
       ${premium.isTestBuild ? `<p class="tip">${t('Test build {b}: Premium is unlocked for testing. Store versions use the real purchase.', { b: BUILD })}</p>` : ''}
@@ -1278,7 +1285,7 @@ function dayResultHtml(d, mine) {
   const stars = '★'.repeat(d.stars) + '☆'.repeat(5 - d.stars);
   const lucky = d.personal ? `<div class="dc-lucky">
       ${hours ? `<span>🕐 ${t('Lucky hours:')} <b>${hours}</b></span>` : ''}
-      <span>🎨 ${t('Colour:')} <b>${esc(d.lucky.colour)}</b></span><span>🧭 ${t('Direction:')} <b>${d.lucky.direction}</b></span>
+      <span>🎨 ${t('Today’s colour:')} <b>${esc(d.lucky.colour)}</b></span><span>🧭 ${t('Direction:')} <b>${d.lucky.direction}</b></span>
       <span>🔢 ${t('Numbers:')} <b>${d.lucky.numbers.join(', ')}</b></span></div>`
     : `${hours ? `<div class="dc-lucky"><span>🕐 ${t('Lucky hours:')} <b>${hours}</b></span></div>` : ''}`;
   const why = [];
@@ -1321,6 +1328,7 @@ function bindDayCard(d, now) {
     rot.setAttribute('transform', `rotate(${-target * 6})`); show(target);
     sub.textContent = plainPillar(d.pillar.stem, d.pillar.branch);
     res.hidden = false; btn.classList.add('done');
+    const brief = $('.today-brief'); if (brief) brief.hidden = true; // the day card now shows the same, in more detail
   };
   let spinning = false;
   const spin = () => {

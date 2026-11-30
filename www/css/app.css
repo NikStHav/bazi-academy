@@ -460,7 +460,7 @@ th, td { overflow-wrap: anywhere; }
 .view-tog p { margin: 0; flex: 1 1 160px; }
 .hidden-row .hg { display: block; font-size: 11px; line-height: 1.2; white-space: normal; }
 .luck-god { font-size: 11px; line-height: 1.2; max-width: 64px; margin: 2px auto 0; color: var(--accent); }
-.chart-nav { margin-bottom: 10px; } .chart-nav .btn { font-size: 14px; padding: 9px 10px; }
+.chart-nav { margin-bottom: 10px; display: flex; flex-wrap: wrap; gap: 8px; } .chart-nav .btn { font-size: 13px; padding: 9px 8px; flex: 1 1 30%; min-width: 0; }
 details.card.fold > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; padding: 0; }
 details.card.fold > summary::-webkit-details-marker { display: none; }
 details.card.fold > summary h3 { margin: 0; }

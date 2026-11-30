@@ -46,13 +46,13 @@ export const LESSONS_2 = [
 <li><b>Gefährten</b> (gleiches Element) – Freund, Rivale: das Selbst, Gleichgestellte</li>
 <li><b>Ausdruck</b> (bringe ich hervor) – Genießer, Rebell: Ausdruck, Talent</li>
 <li><b>Reichtum</b> (kontrolliere ich) – Direkter & Indirekter Reichtum: Geld, Ressourcen</li>
-<li><b>Macht</b> (kontrolliert mich) – Direkte Autorität, Sieben Tötungen: Beruf, Disziplin</li>
+<li><b>Macht</b> (kontrolliert mich) – Direkte Autorität, Indirekte Autorität (traditionell „Sieben Tötungen“): Beruf, Disziplin</li>
 <li><b>Ressource</b> (bringt mich hervor) – Direkte & Indirekte Ressource: Wissen, Unterstützung</li>
 </ul>
 <div data-widget="tengod-trainer"></div>`,
     quiz: [
       { q: 'Was ist 丙 für einen 甲-Tagesmeister?', options: ['Rebell', 'Genießer', 'Direkter Reichtum', 'Freund'], answer: 1, explain: 'Holz bringt Feuer hervor, beide Yang → Genießer.' },
-      { q: 'Was ist 丁 für einen 庚-Tagesmeister?', options: ['Sieben Tötungen', 'Direkte Autorität', 'Direkte Ressource', 'Rivale'], answer: 1, explain: 'Feuer kontrolliert Metall, entgegengesetzte Polarität → Direkte Autorität.' },
+      { q: 'Was ist 丁 für einen 庚-Tagesmeister?', options: ['Indirekte Autorität', 'Direkte Autorität', 'Direkte Ressource', 'Rivale'], answer: 1, explain: 'Feuer kontrolliert Metall, entgegengesetzte Polarität → Direkte Autorität.' },
       { q: 'Der Ressourcen-Stern ist das Element, das …', options: ['ich kontrolliere', 'mich kontrolliert', 'mich hervorbringt', 'ich hervorbringe'], answer: 2, explain: 'Die Ressource (印) bringt den Tagesmeister hervor.' },
     ],
   },

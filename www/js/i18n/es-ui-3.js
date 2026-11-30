@@ -624,4 +624,13 @@ export const UI_3 = {
   "less suited": "menos indicado",
   "no especially good day this month – try the next month.": "ningún día especialmente bueno este mes: prueba el mes siguiente.",
   "{n} days rated": "{n} días valorados",
+  "Best day animal for a partner": "El mejor animal del día para una pareja",
+  "Calculate your chart – then you can find all of this in it.": "Calcula tu carta y podrás encontrar todo esto en ella.",
+  "Find what you just learned in your own chart.": "Encuentra lo que acabas de aprender en tu propia carta.",
+  "See it in your own chart": "Verlo en tu propia carta",
+  "Settings & info": "Ajustes e información",
+  "Today’s colour:": "Color de hoy:",
+  "New": "Nueva",
+  "All ({n})": "Todas ({n})",
+  "Match": "Afinidad",
 };
