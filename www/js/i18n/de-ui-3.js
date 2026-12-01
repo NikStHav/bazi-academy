@@ -547,4 +547,5 @@ export const UI_3 = {
   "Find good days for weddings, moving, contracts, launches, travel and renovation – personalised to your chart, and coloured in the calendar": "Finde gute Tage für Hochzeit, Umzug, Verträge, Eröffnungen, Reisen und Renovierung – passend zu deinem Horoskop und farbig im Kalender",
   "Hidden Stems, Day Master, Ten Gods, strength, interactions, symbolic stars, luck pillars, the useful god and the twelve growth stages – each with its quiz": "Verborgene Stämme, Tagesmeister, Zehn Götter, Stärke, Wechselwirkungen, Symbolsterne, Glückssäulen, der Nützliche Gott und die zwölf Wachstumsphasen – jeweils mit Quiz",
   "Lessons 1\u2013{n}": "Lektionen 1–{n}",
+  "The apps for iPhone and Android launch in the coming weeks. Until then, the free part is here in your browser.": "Die Apps für iPhone und Android erscheinen in den nächsten Wochen. Bis dahin findest du den kostenlosen Teil hier im Browser.",
 };

@@ -33,9 +33,10 @@
   <div class="hero-zh">八字</div>
   <h1>Aprende BaZi – los Cuatro Pilares del Destino – paso a paso.</h1>
   <p class="sub">Un curso amable de astrología china: del Yin y el Yang a tu propia carta. Pruébalo gratis, privado y sin anuncios.</p>
+  <p class="launch" id="launch">🚀 Las apps para iPhone y Android llegan en las próximas semanas. Mientras tanto, prueba BaZi Academy gratis en tu navegador; tu progreso se queda en tu dispositivo.</p>
   <div class="cta">
     <a class="btn primary" href="app/index.html?lang=es">Pruébala en el navegador ›</a>
-    <span id="stores" class="stores"><span class="soon">Muy pronto en App Store y Google Play</span></span>
+    <span id="stores" class="stores"></span>
   </div>
 </section>
 <section class="shots" aria-label="Un vistazo por dentro">
@@ -52,6 +53,7 @@
   // Store buttons appear as soon as the links are filled in (www/js/store-links.js → app/js/store-links.js).
   import('./app/js/store-links.js').then(({ STORE_LINKS: L }) => {
     const b = [['ios', ' App Store'], ['android', '▶ Google Play']].filter(([k]) => L[k]);
+    if (b.length) document.getElementById('launch')?.remove();
     if (b.length) document.getElementById('stores').innerHTML = b.map(([k, n]) => '<a class="btn" href="' + L[k] + '" rel="noopener">' + n + '</a>').join('');
   }).catch(() => {});
 </script>

@@ -17,6 +17,7 @@ const T = {
     tagline: 'Learn BaZi – the Four Pillars of Destiny – step by step.',
     sub: 'A friendly course in Chinese astrology: from Yin and Yang to your own chart. Free to try, private and without ads.',
     tryBtn: 'Try it in your browser', soon: 'Coming soon to the App Store and Google Play',
+    launch: '🚀 The apps for iPhone and Android launch in the coming weeks. Until then, try BaZi Academy free in your browser – your progress stays on your device.',
     shotAlt: { learn: 'The course: 16 lessons grouped by level', 'lesson-three-harmony': 'An interactive lesson picture', chart: 'Your calculated BaZi chart', 'day-card': 'The daily day card' },
     features: [
       ['📘', 'Learn step by step', '16 short lessons with interactive pictures – from Yin and Yang, the Five Elements and the twelve animals to Ten Gods, luck pillars and the growth stages. Every lesson ends with a quiz.'],
@@ -46,6 +47,7 @@ const T = {
     tagline: 'BaZi lernen – die Vier Säulen des Schicksals – Schritt für Schritt.',
     sub: 'Ein freundlicher Kurs in chinesischer Astrologie: von Yin und Yang bis zu deinem eigenen Horoskop. Kostenlos testen, privat und ohne Werbung.',
     tryBtn: 'Im Browser ausprobieren', soon: 'Bald im App Store und bei Google Play',
+    launch: '🚀 Die Apps für iPhone und Android erscheinen in den nächsten Wochen. Bis dahin kannst du BaZi Academy kostenlos im Browser ausprobieren – dein Fortschritt bleibt auf deinem Gerät.',
     shotAlt: { learn: 'Der Kurs: 16 Lektionen nach Stufen geordnet', 'lesson-three-harmony': 'Ein interaktives Lektionsbild', chart: 'Dein berechnetes BaZi-Horoskop', 'day-card': 'Die tägliche Tageskarte' },
     features: [
       ['📘', 'Schritt für Schritt lernen', '16 kurze Lektionen mit interaktiven Bildern – von Yin und Yang, den Fünf Elementen und den zwölf Tieren bis zu den Zehn Göttern, Glückssäulen und Wachstumsphasen. Jede Lektion endet mit einem Quiz.'],
@@ -75,6 +77,7 @@ const T = {
     tagline: 'Aprende BaZi – los Cuatro Pilares del Destino – paso a paso.',
     sub: 'Un curso amable de astrología china: del Yin y el Yang a tu propia carta. Pruébalo gratis, privado y sin anuncios.',
     tryBtn: 'Pruébala en el navegador', soon: 'Muy pronto en App Store y Google Play',
+    launch: '🚀 Las apps para iPhone y Android llegan en las próximas semanas. Mientras tanto, prueba BaZi Academy gratis en tu navegador; tu progreso se queda en tu dispositivo.',
     shotAlt: { learn: 'El curso: 16 lecciones ordenadas por nivel', 'lesson-three-harmony': 'Una imagen interactiva de una lección', chart: 'Tu carta BaZi calculada', 'day-card': 'La tarjeta del día' },
     features: [
       ['📘', 'Aprende paso a paso', '16 lecciones breves con imágenes interactivas – del Yin y el Yang, los Cinco Elementos y los doce animales a los Diez Dioses, los pilares de la suerte y las fases de crecimiento. Cada lección termina con un cuestionario.'],
@@ -141,9 +144,10 @@ ${alt}
   <div class="hero-zh">八字</div>
   <h1>${esc(x.tagline)}</h1>
   <p class="sub">${esc(x.sub)}</p>
+  <p class="launch" id="launch">${esc(x.launch)}</p>
   <div class="cta">
     <a class="btn primary" href="app/index.html?lang=${lang}">${esc(x.tryBtn)} ›</a>
-    <span id="stores" class="stores"><span class="soon">${esc(x.soon)}</span></span>
+    <span id="stores" class="stores"></span>
   </div>
 </section>
 <section class="shots" aria-label="${esc(x.shotsH)}">
@@ -160,6 +164,7 @@ ${alt}
   // Store buttons appear as soon as the links are filled in (www/js/store-links.js → app/js/store-links.js).
   import('./app/js/store-links.js').then(({ STORE_LINKS: L }) => {
     const b = [['ios', ' App Store'], ['android', '▶ Google Play']].filter(([k]) => L[k]);
+    if (b.length) document.getElementById('launch')?.remove();
     if (b.length) document.getElementById('stores').innerHTML = b.map(([k, n]) => '<a class="btn" href="' + L[k] + '" rel="noopener">' + n + '</a>').join('');
   }).catch(() => {});
 </script>

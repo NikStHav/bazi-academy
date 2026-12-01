@@ -1638,7 +1638,7 @@ function bindNotifyCard() {
 // ---------- premium helpers ----------
 function storeButtons() {
   const b = [['ios', ' App Store'], ['android', '▶ Google Play']].filter(([k]) => STORE_LINKS[k]);
-  if (!b.length) return `<p class="tip" style="text-align:center">${t('Coming soon to the App Store and Google Play.')}</p>`;
+  if (!b.length) return `<p class="tip" style="text-align:center">🚀 ${t('The apps for iPhone and Android launch in the coming weeks. Until then, the free part is here in your browser.')}</p>`;
   return `<div class="store-btns">${b.map(([k, n]) => `<a class="btn block" href="${STORE_LINKS[k]}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>`;
 }
 function appCard(reason) {
