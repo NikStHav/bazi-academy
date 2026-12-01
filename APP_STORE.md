@@ -1,8 +1,9 @@
 # Publishing BaZi Academy on the Apple App Store
 
-> **Current plan: free app, published by NSH Holding GmbH** (Organization account, needs the GmbH's D-U-N-S number).
-> `FREE_APP = true` and no purchase plugin, so **skip section 4** (in-app purchase) and the Paid Apps Agreement/banking/tax
-> steps – a free app only needs the Free Apps Agreement, which you accept when enrolling. Price: Free.
+> **Current plan: free download with a one-time Premium unlock, published by NSH Holding GmbH** (Organization account, needs the
+> GmbH's D-U-N-S number). `FREE_APP = false`, purchase plugin installed. You need the **Paid Apps Agreement** with bank account and
+> tax forms (section 1) and the in-app purchase (section 4). App price: Free · Premium: **launch price €3.99**, later **€6.99**
+> (after about 20 ratings; change the price point of the in-app purchase – no new app version needed, don't advertise it as a discount).
 
 You do **not** need your own Mac: the workflow `.github/workflows/ios.yml` builds and uploads the app on a GitHub-hosted Mac.
 With a Mac, you can do steps 4–5 in Xcode instead (`npx cap open ios`, then *Product → Archive → Distribute App*).
@@ -29,13 +30,13 @@ With a Mac, you can do steps 4–5 in Xcode instead (`npx cap open ios`, then *P
 - Platform: iOS · Name: **BaZi Academy: Four Pillars** (names must be unique on the App Store; alternatives: *BaZi Academy – Learn BaZi*, *Four Pillars Academy*)
 - Primary language: English (U.S.) · Bundle ID: `app.baziacademy` · SKU: `bazi-academy-ios` · Full access
 
-## 4. Create the Premium in-app purchase (skip while the app is free)
+## 4. Create the Premium in-app purchase
 
 App Store Connect → your app → **Monetization → In-App Purchases** → **+**:
 - Type: **Non-Consumable** · Reference name: `Premium` · Product ID: **`bazi_premium`** (must match `www/js/premium.js`)
-- Price: **€2.99** (choose the price point; Apple converts it for other countries)
-- Localization (English): Display name `BaZi Academy Premium`, description `All lessons, unlimited charts and detailed chart readings.`
-- Review information: a screenshot of the Premium screen (take a new one if you re-enable Premium) and the note: *“Unlocks lessons 8–16, unlimited chart calculations (5 are free), the detailed chart reading, the full compatibility analysis and the almanac planner.”*
+- Price: **€3.99** (launch price; later €6.99 – choose the price point, Apple converts it for other countries)
+- Localization (English): Display name `BaZi Academy Premium`, description `All 16 lessons, unlimited charts and full readings.` (max. 55 characters)
+- Review information: a screenshot of the Premium screen (take a new one if you re-enable Premium) and the note: *“Unlocks lessons 8–16, unlimited chart calculations (5 are free), the detailed chart reading, the full compatibility analysis, the year-ahead forecast and the date planner. Lessons 1–7, the own chart, the day card, calendar and journal are free.”*
 - Make sure *Family Sharing* is set as you like (on is customer-friendly).
 - When you submit the first app version, **add the in-app purchase to that version** (section *In-App Purchases and Subscriptions* on the version page). The first IAP must be reviewed together with an app version.
 
@@ -71,13 +72,13 @@ Internal testing needs no review.
 | Support URL | `https://baziacademy.app/` (`docs/index.html`) |
 | Privacy Policy URL | `https://baziacademy.app/privacy.html` (`docs/privacy.html`) |
 | Copyright | `2026 NSH Holding GmbH` |
-| Price | Free |
+| Price | Free (with in-app purchase) |
 
 Put your contact email into `docs/index.html` and `docs/privacy.html`, then enable GitHub Pages: Settings → Pages → Source **GitHub Actions**, and run the workflow *BaZi Academy (Website)* (Actions → Run workflow). It publishes `docs/` and the web app under `/app/`.
 Free GitHub Pages needs a public repository; otherwise host these two pages elsewhere.
 
 **Promotional text** (≤170, can be changed anytime):
-> Understand the Four Pillars of Destiny step by step: 16 lessons, an accurate chart calculator, 60 day-pillar profiles, a lunar calendar and quizzes. Free and private.
+> Understand the Four Pillars of Destiny step by step: 16 lessons, an accurate chart calculator, 60 day-pillar profiles, a lunar calendar and quizzes. Free to try, private, no ads.
 
 **Description:** use the full description from `PLAY_STORE.md`. It works unchanged.
 
@@ -108,7 +109,7 @@ Upload all 10 in order (`01-learn.png` to `10-day-journal.png`). The App Store s
 
 In the version page, select the TestFlight build and add these **App Review notes**:
 
-> BaZi Academy is an educational app that teaches the classical Chinese system of BaZi (Four Pillars of Destiny) through 15 structured lessons with interactive diagrams, a quiz engine that generates practice questions, and an astronomical chart calculator (solar terms computed from the sun's ecliptic longitude). It is a learning tool, not a fortune-telling service. It also includes a rule-based chart interpretation, profiles of the 60 day pillars, a compatibility analysis (comparing two birth dates the user enters; there is no contact with or matching of other users), a traditional almanac and a Chinese lunar calendar with astronomically computed solar terms and moon phases. Everything is free: there are no in-app purchases, ads or accounts. Optional reminders are local notifications scheduled on the device; they contain no advertising. The app is available in English and German; an in-app guide (Learn → How to use the app) explains every feature. The app works fully offline, requires no account and collects no data.
+> BaZi Academy is an educational app that teaches the classical Chinese system of BaZi (Four Pillars of Destiny) through 16 structured lessons with interactive diagrams, a quiz engine that generates practice questions, and an astronomical chart calculator (solar terms computed from the sun's ecliptic longitude). It is a learning tool, not a fortune-telling service. It also includes a rule-based chart interpretation, profiles of the 60 day pillars, a compatibility analysis (comparing two birth dates the user enters; there is no contact with or matching of other users), a traditional almanac and a Chinese lunar calendar with astronomically computed solar terms and moon phases. Lessons 1–7, the user's own chart, the day card, the lunar calendar and the quizzes are free; a single non-consumable in-app purchase (Premium) unlocks lessons 8–16, unlimited charts and the detailed analyses. There are no subscriptions, ads or accounts; Restore purchase is on the Premium and Settings screens. Optional reminders are local notifications scheduled on the device; they contain no advertising. The app is available in English, German and Spanish; an in-app guide (Learn → How to use the app) explains every feature. The app works fully offline, requires no account and collects no data.
 
 Review usually takes 1–3 days.
 
@@ -130,7 +131,7 @@ App Store Connect → your app → *App Information* → **Localizable Informati
 | Privacy Policy URL | `https://baziacademy.app/datenschutz.html` |
 
 **Promotional text:**
-> Die Vier Säulen des Schicksals Schritt für Schritt verstehen: 16 Lektionen, genauer Rechner, 60 Tagessäulen-Profile, Mondkalender und Quizze. Kostenlos und privat.
+> Die Vier Säulen des Schicksals Schritt für Schritt verstehen: 16 Lektionen, genauer Rechner, 60 Tagessäulen-Profile, Mondkalender und Quizze. Kostenlos testen, privat, ohne Werbung.
 
 **Description:** use the German full description from `PLAY_STORE.md`. Screenshots: `store-screenshots/de/ios-6.9in/`.
 
@@ -146,6 +147,6 @@ App Store Connect → your app → *App Information* → **Localizable Informati
 | Privacy Policy URL | `https://baziacademy.app/privacidad.html` |
 
 **Promotional text:**
-> Entiende paso a paso los Cuatro Pilares del Destino: 16 lecciones, calculadora precisa, 60 perfiles de pilares del día, calendario lunar y cuestionarios. Gratis.
+> Entiende paso a paso los Cuatro Pilares del Destino: 16 lecciones, calculadora precisa, 60 perfiles de pilares del día, calendario lunar y cuestionarios. Pruébala gratis.
 
 **Description:** use the Spanish full description from `PLAY_STORE.md`. Screenshots: `store-screenshots/es/ios-6.9in/`.

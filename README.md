@@ -14,8 +14,8 @@ An offline app for Android and iPhone for learning Chinese astrology according t
   - 10-year luck pillars with starting age
   - charts are saved on the device; you can mark one as "my chart"
 - **Quiz**: endless, generated questions in 5 categories plus a mixed mode, with best scores.
-- **Free:** the app is currently published completely free (`FREE_APP = true` in `www/js/premium.js`, billing plugin not installed). To sell Premium again: set `FREE_APP = false`, run `npm install --save-exact @capgo/native-purchases@8.9.6 && npx cap sync`, and follow the in-app-purchase sections of the store guides.
-- **Premium** (dormant; one-time in-app purchase, €2.99): lessons 8–14, unlimited chart calculations (5 are free) and a detailed chart reading. It uses StoreKit 2 / Google Play Billing on the device (`@capgo/native-purchases`), with no server. Product ID `bazi_premium`, set in `www/js/premium.js`.
+- **Free download + Premium:** `FREE_APP = false` in `www/js/premium.js`, billing plugin `@capgo/native-purchases` installed. To publish everything for free instead, set `FREE_APP = true` (the plugin can stay).
+- **Premium** (one-time in-app purchase; launch price €3.99, later €6.99): lessons 8–16 and their quizzes, unlimited chart calculations (5 are free), the detailed chart reading, full compatibility, year ahead, life timeline and the date planner. It uses StoreKit 2 / Google Play Billing on the device (`@capgo/native-purchases`), with no server. Product ID `bazi_premium`, set in `www/js/premium.js`.
 - **Compatibility**: compare two saved charts, quick check by date of birth, "your ideal match" (Day Masters, zodiac animals with birth years, elements). The full analysis is Premium.
 - **Almanac (Tong Shu)**: the 12 Day Officers, clash animal and personal clash days; the planner ("find a good day for…") is Premium.
 - **Daily tip**: optional local notifications, scheduled on the device for a rolling 30 days.

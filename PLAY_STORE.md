@@ -1,15 +1,17 @@
 # Publishing BaZi Academy on Google Play
 
-> **Current plan: free app, published by NSH Holding GmbH.** `FREE_APP = true` in `www/js/premium.js`, and the billing plugin is
-> not installed. So you can **skip** everything about in-app products, the payments/merchant profile and Premium texts below.
-> Price: free · In-app purchases: none · Ads: none.
+> **Current plan: free download with a one-time Premium unlock, published by NSH Holding GmbH.** `FREE_APP = false` in
+> `www/js/premium.js`, billing plugin `@capgo/native-purchases` installed. Premium (`bazi_premium`): **launch price €3.99**, later
+> **€6.99** (after about 20 reviews – just change the price in Play Console, no new app version needed; don't advertise it as a
+> discount). Free: lessons 1–7 with their quizzes, your own chart (+5 more calculations), day card, Today, calendar, journal,
+> endless quiz, glossary. Ads: none · Subscription: none.
 
 ## 1. One-time setup
 
 1. **Create a Google Play developer account** at <https://play.google.com/console> (one-time fee of US$25) as an **Organization** for NSH Holding GmbH.
    You need the GmbH's **D-U-N-S number**, the company website and a contact email/phone; Google verifies the company.
    (Organization accounts don't need the 12-testers/14-days closed test that new personal accounts require.)
-   *(Only if you sell Premium later: under Settings → Payments profile, set up the GmbH's merchant account.)*
+   Under **Settings → Payments profile**, set up the GmbH's merchant account (bank account, VAT ID DE345104874). Without it you can't sell in-app products.
    Declare **trader status** (EU Digital Services Act): the company's address, phone and email are then shown on the store page.
 2. **Create an upload key** (keep the file and passwords safe; you need them for every update):
    ```bash
@@ -41,18 +43,18 @@ Bump `versionName` in `android/app/build.gradle` (and in the About screen in `ww
 
 ## 3. Create the app in Play Console
 
-### Premium in-app product (not needed while the app is free)
+### Premium in-app product
 
 Play only lets you create in-app products after you have uploaded a build that contains the billing library, so first upload the `.aab` to the *Internal testing* track. Then go to **Monetize with Play → Products → In-app products → Create product**:
 - Product ID: **`bazi_premium`** (must match `www/js/premium.js`)
-- Name `BaZi Academy Premium`, description `All lessons, unlimited charts and detailed chart readings.`
-- Price **€2.99**, then **Activate**.
+- Name `BaZi Academy Premium`, description `All 16 lessons, unlimited charts, the detailed reading, compatibility, year ahead and the date planner.`
+- Price **€3.99** (launch price; later €6.99), then **Activate**. Google suggests prices for other countries – accept them.
 
 To test without being charged, add your Google account under *Settings → License testing*.
 
 - App name: **BaZi Academy – Four Pillars**
 - Default language: English (United States)
-- App or game: App · Free (no in-app purchases)
+- App or game: App · Free (contains in-app purchases)
 - Category: **Education** (alternative: Lifestyle)
 - Package name: `app.baziacademy` (the reverse of the domain baziacademy.app). It is permanent after the first upload.
 
@@ -117,8 +119,8 @@ To test without being charged, add your Google account under *Settings → Licen
 > EASY TO USE
 > A built-in guide shows how to get the most out of every feature. Adjustable text size, dark mode, English, German and Spanish.
 >
-> COMPLETELY FREE
-> All 16 lessons, unlimited charts, the 60 day-pillar profiles, the detailed chart reading (core nature, favourable elements, weak spots and how to balance them, career, relationships, current luck phase), compatibility with your ideal match, the year-ahead forecast, life timeline, Chinese clock, almanac planner and lunar calendar – free, without ads or subscription.
+> FREE TO TRY – ONE PURCHASE, NO SUBSCRIPTION
+> Lessons 1–7 with their quizzes, your own chart, the day card, the Chinese clock, the lunar calendar, the day journal and the glossary are free. One single purchase unlocks everything else forever: lessons 8–16, unlimited charts, the detailed chart reading (core nature, favourable elements, weak spots and how to balance them, career, relationships, current luck phase), compatibility, the year-ahead forecast, the life timeline and the date planner. No ads, no subscription.
 >
 > PRIVATE BY DESIGN
 > Works completely offline. No account, no ads, no tracking. Your birth data never leaves your phone.
@@ -136,7 +138,7 @@ To test without being charged, add your Google account under *Settings → Licen
 |---|---|
 | Privacy policy URL | `https://baziacademy.app/privacy.html` (German: `https://baziacademy.app/datenschutz.html`). Enable GitHub Pages (Settings → Pages → Source **GitHub Actions**, then run the workflow *BaZi Academy (Website)*). Put your contact email into `docs/privacy.html` first. The repository must be **public** for free GitHub Pages; otherwise host the file anywhere else. |
 | Ads | No ads |
-| In-app purchases | No |
+| In-app purchases | Yes – one non-consumable product (`bazi_premium`) |
 | App access | All functionality available without login |
 | Content rating (IARC questionnaire) | Category "Reference, News, or Educational"; answer *No* to violence, sexuality, gambling and similar questions. Expected rating: Everyone / PEGI 3 / USK 0 |
 | Target audience | 13+ (or 18+); not designed for children |
@@ -211,8 +213,8 @@ In Play Console → *Grow users → Store presence → Main store listing* → *
 > EINFACH ZU BEDIENEN
 > Eine eingebaute Anleitung zeigt, wie du jede Funktion optimal nutzt. Einstellbare Textgröße, dunkler Modus, Deutsch, Englisch und Spanisch.
 >
-> KOMPLETT KOSTENLOS
-> Alle 16 Lektionen, unbegrenzte Horoskope, die 60 Tagessäulen-Profile, die ausführliche Deutung (Wesenskern, günstige Elemente, Schwachstellen und ihr Ausgleich, Beruf, Beziehungen, aktuelle Glücksphase), Kompatibilität mit deinem idealen Partner, Jahresvorschau, Lebenszeitleiste, Chinesische Uhr, Almanach-Planer und Mondkalender – kostenlos, ohne Werbung und ohne Abo.
+> KOSTENLOS TESTEN – EIN KAUF, KEIN ABO
+> Die Lektionen 1–7 mit ihren Quiz, dein eigenes Horoskop, die Tageskarte, die Chinesische Uhr, der Mondkalender, das Tagebuch und das Glossar sind kostenlos. Ein einziger Kauf schaltet alles Weitere für immer frei: die Lektionen 8–16, unbegrenzte Horoskope, die ausführliche Deutung (Wesenskern, günstige Elemente, Schwachstellen und ihr Ausgleich, Beruf, Beziehungen, aktuelle Glücksphase), Kompatibilität, Jahresvorschau, Lebenszeitleiste und den Terminplaner. Keine Werbung, kein Abo.
 >
 > PRIVAT VON ANFANG AN
 > Funktioniert komplett offline. Kein Konto, keine Werbung, kein Tracking. Deine Geburtsdaten verlassen nie dein Handy.
@@ -283,8 +285,8 @@ In Play Console → *Main store listing* → **Manage translations → Add your 
 > FÁCIL DE USAR
 > Una guía integrada te muestra cómo sacar el máximo partido de cada función. Tamaño del texto ajustable, modo oscuro, español, inglés y alemán.
 >
-> COMPLETAMENTE GRATIS
-> Todas las lecciones, cartas ilimitadas, la lectura detallada, la compatibilidad, la previsión del año, la línea de la vida, el almanaque y el calendario lunar – gratis, sin anuncios ni suscripción.
+> PRUÉBALA GRATIS – UNA SOLA COMPRA, SIN SUSCRIPCIÓN
+> Las lecciones 1–7 con sus cuestionarios, tu propia carta, la tarjeta del día, el reloj chino, el calendario lunar, el diario y el glosario son gratis. Una única compra desbloquea todo lo demás para siempre: las lecciones 8–16, cartas ilimitadas, la lectura detallada, la compatibilidad, la previsión del año, la línea de la vida y el planificador de fechas. Sin anuncios ni suscripción.
 >
 > PRIVADA POR DISEÑO
 > Funciona completamente sin conexión. Sin cuenta, sin anuncios, sin seguimiento. Tus datos de nacimiento nunca salen de tu teléfono.

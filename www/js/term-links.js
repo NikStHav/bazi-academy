@@ -42,7 +42,7 @@ const FORMS = {
 
 // Never inside these: quizzes (they would give the answer away), headings, controls, tiles and existing links.
 const SKIP = 'h1,h2,h3,h4,a,button,label,select,option,textarea,input,svg,th,.term-dot,[data-term],[data-god],[data-stem],[data-branch],'
-  + '#lq-body,#qz,.q-opts,.q-explain,.seg,.ctabs,.chips,.chip,.pillars,.hidden-row,.luck,.cal-grid,.cal-acts,.lvl,.gl-list,.no-terms,.score-big,.pb-go,.dg-svg,.tabs';
+  + '.benefits,#lq-body,#qz,.q-opts,.q-explain,.seg,.ctabs,.chips,.chip,.pillars,.hidden-row,.luck,.cal-grid,.cal-acts,.lvl,.gl-list,.no-terms,.score-big,.pb-go,.dg-svg,.tabs';
 
 const PAGE_MAX = 3; // the same term is underlined at most this often per page
 let matcher = null;

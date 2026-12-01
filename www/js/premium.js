@@ -1,14 +1,15 @@
 // Premium unlock: one-time, non-consumable in-app purchase via StoreKit 2 / Google Play Billing
 // (@capgo/native-purchases). Everything happens on the device – no server, no account.
 
-// The app is currently published completely free: everything is unlocked and no purchase UI is shown.
-// To sell Premium again, set FREE_APP = false and re-install @capgo/native-purchases (see README).
-export const FREE_APP = true;
+// Free download with a one-time Premium unlock. Set FREE_APP = true to publish everything for free
+// (then the purchase UI is hidden and @capgo/native-purchases is not needed).
+export const FREE_APP = false;
 
 export const PRODUCT_ID = 'bazi_premium';
 export const FREE_LESSONS = 7;          // lessons 1–7 are free
 export const FREE_CALCULATIONS = 5;     // new charts that can be calculated without Premium
-export const FALLBACK_PRICE = lang === 'en' ? '€2.99' : '2,99 €';
+// Shown only until the store has answered; the real price comes from App Store / Google Play (launch price €3.99).
+export const FALLBACK_PRICE = lang === 'en' ? '€3.99' : '3,99 €';
 
 const KEY = 'bazi.premium';
 const CALC_KEY = 'bazi.calculations';

@@ -687,6 +687,7 @@ const routes = {
 
   quiz(cat) {
     const lessonQ = cat && cat.startsWith('lesson-') ? LESSONS.find((l) => 'lesson-' + l.id === cat) : null;
+    if (lessonQ && premium.lessonIsLocked(LESSONS.indexOf(lessonQ))) { go('#/lesson/' + lessonQ.id, true); return; }
     if (lessonQ) {
       setTitle(t('Quiz: {name}', { name: lessonQ.title }), true);
       view.innerHTML = '<div class="card" id="qz"></div>';
@@ -723,8 +724,8 @@ const routes = {
       <h3 class="sec-head">${t('Quiz per lesson')}</h3>
       <p class="small muted" style="margin-top:-4px">${t('10 questions about one lesson. Lessons you have not read yet are marked – you can still try them.')}</p>
       <div class="card qz-lessons">${LESSONS.map((l, i) => `<a class="qz-row ${next && l.id === next.id ? 'here' : ''}" href="#/quiz/lesson-${l.id}">
-        <span class="qz-n ${state.done[l.id] ? 'ok' : ''}">${state.done[l.id] ? '✓' : i + 1}</span>
-        <span class="qz-t"><b>${l.title}</b><br><span class="small muted">${state.done[l.id] ? bestTxt('lesson-' + l.id) : next && l.id === next.id ? t('Your next lesson') : t('Not read yet')}</span></span><span class="pb-go">›</span></a>`).join('')}</div>
+        <span class="qz-n ${state.done[l.id] ? 'ok' : ''}">${premium.lessonIsLocked(i) ? '🔒' : state.done[l.id] ? '✓' : i + 1}</span>
+        <span class="qz-t"><b>${l.title}</b><br><span class="small muted">${premium.lessonIsLocked(i) ? '✦ ' + t('Premium') : state.done[l.id] ? bestTxt('lesson-' + l.id) : next && l.id === next.id ? t('Your next lesson') : t('Not read yet')}</span></span><span class="pb-go">›</span></a>`).join('')}</div>
       <h3 class="sec-head">${t('Endless practice')}</h3>
       <p class="small muted" style="margin-top:-4px">${t("Endless practice: every round has 10 freshly generated questions.")}</p>
       <div class="cat-grid">${cats.map(([k, c]) => `<button class="cat" data-cat="${k}"><div class="zh">${c.zh}</div><div><b>${c.name}</b></div>
@@ -1023,7 +1024,7 @@ const routes = {
     const ymKey = (yy, mm) => `${yy}-${String(mm).padStart(2, '0')}`;
     const prev = m === 1 ? ymKey(y - 1, 12) : ymKey(y, m - 1), next = m === 12 ? ymKey(y + 1, 1) : ymKey(y, m + 1);
     const isToday = (d) => y === now.getFullYear() && m === now.getMonth() + 1 && d === now.getDate();
-    const act = calAct && ACTIVITIES.find((a) => a.key === calAct);
+    const act = calAct && premium.isPremium() && ACTIVITIES.find((a) => a.key === calAct);
     const actRate = (info) => (info.personalClash.length ? 'clash' : act.officers.includes(info.officerIdx) ? 'best' : info.officer.rating === 'bad' ? 'bad' : 'mid');
     const goodDays = [];
     const cells = [];
@@ -1051,7 +1052,7 @@ const routes = {
           <div><h2 style="margin:0">${monthName}</h2><div class="small muted">${first.label.slice(0, -2)} – ${last.label.slice(0, -2)} · ${t('{y} year', { y: ly(first) + (ly(first) !== ly(last) ? ' / ' + ly(last) : '') })}</div></div>
           <a class="icon-btn" href="#/calendar/${next}" aria-label="${t('Next month')}">›</a></div>
         <p class="small muted" style="margin:10px 0 4px">${t('Colour the days for:')}</p>
-        <div class="cal-acts" style="overflow-x:auto">${[[null, '–', t('Nothing')], ...ACTIVITIES.map((a) => [a.key, a.icon, a.name])].map(([k, ic, n]) => `<button type="button" class="chip ${calAct === k ? 'on' : ''}" data-calact="${k || ''}">${ic} ${n}</button>`).join('')}</div>
+        <div class="cal-acts" style="overflow-x:auto">${[[null, '–', t('Nothing')], ...ACTIVITIES.map((a) => [a.key, a.icon, a.name])].map(([k, ic, n]) => `<button type="button" class="chip ${calAct === k ? 'on' : ''}" data-calact="${k || ''}">${ic} ${n}${k && !premium.isPremium() ? ' ✦' : ''}</button>`).join('')}</div>
         <div class="cal-grid">${[t('Mo'), t('Tu'), t('We'), t('Th'), t('Fr'), t('Sa'), t('Su')].map((w) => `<div class="cal-w">${w}</div>`).join('')}${cells.join('')}</div>
         ${act ? `<p class="small cal-legend"><span class="cal-bar cb-best"></span>${t('good for this')} <span class="cal-bar cb-mid"></span>${t('neutral')} <span class="cal-bar cb-bad"></span>${t('less suited')}${mine ? ` <span class="cal-bar cb-clash"></span>${t('clashes you')}` : ''}</p>
           <p class="small"><b>${act.icon} ${act.name}:</b> ${goodDays.length ? t('good days this month: {days}', { days: goodDays.join(', ') }) : t('no especially good day this month – try the next month.')}${mine ? '' : ` <span class="muted">${t('Add your own chart to also see the days that clash with you.')}</span>`}</p>` : ''}
@@ -1061,7 +1062,7 @@ const routes = {
       ${remindersCard()}
       ${calendarExportCard()}`;
     view.querySelectorAll('[data-d]').forEach((el) => el.addEventListener('click', () => openSheet(calendarDay(y, m, +el.dataset.d, mine))));
-    view.querySelectorAll('[data-calact]').forEach((b) => b.addEventListener('click', () => { calAct = b.dataset.calact || null; const top = view.scrollTop; routes.calendar(ym); view.scrollTop = top; }));
+    view.querySelectorAll('[data-calact]').forEach((b) => b.addEventListener('click', () => { if (b.dataset.calact && !premium.isPremium()) { go('#/premium'); return; } calAct = b.dataset.calact || null; const top = view.scrollTop; routes.calendar(ym); view.scrollTop = top; }));
     bindCalendarCards();
   },
 
@@ -1156,12 +1157,12 @@ const routes = {
     view.innerHTML = `<div class="card hero"><div class="big">✦</div><h2 style="margin:8px 0 4px">${t("BaZi Academy Premium")}</h2>
         <p>${has ? t('Premium is active. Thank you for supporting the app!') : t('One purchase. Everything unlocked. Yours forever.')}</p></div>
       <div class="card"><ul class="benefits">
-        <li><b>${t('All {n} lessons', { n: LESSONS.length })}</b><span>${t("Hidden Stems, Day Master, Ten Gods, strength, interactions, luck pillars and the useful god")}</span></li>
+        <li><b>${t('All {n} lessons', { n: LESSONS.length })}</b><span>${t('Hidden Stems, Day Master, Ten Gods, strength, interactions, symbolic stars, luck pillars, the useful god and the twelve growth stages – each with its quiz')}</span></li>
         <li><b>${t("Unlimited chart calculations")}</b><span>${t("Charts for family, friends and partners – save as many as you like")}</span></li>
         <li><b>${t("Detailed chart reading")}</b><span>${t("Core nature, favourable elements, weak spots and how to balance them, career, relationships and your current luck phase")}</span></li>
         <li><b>${t("Year-ahead forecast")}</b><span>${t("Your annual pillar and all 12 months: themes, best months, activated stars")}</span></li>
         <li><b>${t("Love & compatibility")}</b><span>${t("Your ideal match, a quick check for someone new, and the full analysis of two charts")}</span></li>
-        <li><b>${t("Almanac planner")}</b><span>${t("Find good days for weddings, moving, contracts, launches, travel and renovation – personalised to your chart")}</span></li>
+        <li><b>${t("Almanac planner")}</b><span>${t('Find good days for weddings, moving, contracts, launches, travel and renovation – personalised to your chart, and coloured in the calendar')}</span></li>
         <li><b>${t("No ads, no subscription")}</b><span>${t('A one-time purchase; your data stays on your device')}</span></li></ul>
         ${has ? `<a class="btn block" href="#/learn">${t("Continue learning")}</a>` : `<button class="btn block" id="buy">${t('Unlock for {price}', { price: premium.getPrice() })}</button>`}
         <button class="btn secondary block" id="restore" style="margin-top:10px">${t("Restore purchase")}</button>
@@ -1647,12 +1648,12 @@ function appPage() {
   view.innerHTML = `<div class="card hero"><div class="big">📱</div><h2 style="margin:8px 0 4px">${t('BaZi Academy for iPhone and Android')}</h2>
       <p>${t('The website shows the basics. The app has everything – and works offline.')}</p></div>
     <div class="card"><ul class="benefits">
-      <li><b>${t('All {n} lessons', { n: LESSONS.length })}</b><span>${t("Hidden Stems, Day Master, Ten Gods, strength, interactions, luck pillars and the useful god")}</span></li>
+      <li><b>${t('All {n} lessons', { n: LESSONS.length })}</b><span>${t('Hidden Stems, Day Master, Ten Gods, strength, interactions, symbolic stars, luck pillars, the useful god and the twelve growth stages – each with its quiz')}</span></li>
       <li><b>${t("Unlimited chart calculations")}</b><span>${t("Charts for family, friends and partners – save as many as you like")}</span></li>
       <li><b>${t("Detailed chart reading")}</b><span>${t("Core nature, favourable elements, weak spots and how to balance them, career, relationships and your current luck phase")}</span></li>
       <li><b>${t("Year-ahead forecast")}</b><span>${t("Your annual pillar and all 12 months: themes, best months, activated stars")}</span></li>
       <li><b>${t("Love & compatibility")}</b><span>${t("Your ideal match, a quick check for someone new, and the full analysis of two charts")}</span></li>
-      <li><b>${t("Almanac planner")}</b><span>${t("Find good days for weddings, moving, contracts, launches, travel and renovation – personalised to your chart")}</span></li>
+      <li><b>${t("Almanac planner")}</b><span>${t('Find good days for weddings, moving, contracts, launches, travel and renovation – personalised to your chart, and coloured in the calendar')}</span></li>
       <li><b>${t('Reminders')}</b><span>${t('Daily tip, full moons, solar terms and festivals as notifications')}</span></li></ul>
       ${storeButtons()}</div>`;
 }

@@ -44,7 +44,7 @@ const SHOTS_IOS = [
   const LANG_LIST = (process.argv[3] || 'en,de,es').split(',');
   for (const lang of LANG_LIST) for (const [dir, w, h] of SETS) {
     const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, colorScheme: 'light', timezoneId: 'Europe/Berlin' });
-    await ctx.addInitScript((l) => { localStorage.setItem('bazi.lang', l); localStorage.setItem('bazi.onboarded', 'true');
+    await ctx.addInitScript((l) => { localStorage.setItem('bazi.lang', l); localStorage.setItem('bazi.onboarded', 'true'); localStorage.setItem('bazi.premium', 'true');
       const n = new Date(); localStorage.setItem('bazi.settings', JSON.stringify({ ziHourNextDay: true, detailed: true, termHint: true, dayCard: `${n.getFullYear()}-${n.getMonth() + 1}-${n.getDate()}` }));
       const j = {}; const notes = { en: ['Great team meeting', 'Tired, but finished the project', 'Lovely walk with friends'], de: ['Tolles Teammeeting', 'Müde, aber Projekt fertig', 'Schöner Spaziergang mit Freunden'], es: ['Gran reunión de equipo', 'Cansada, pero terminé el proyecto', 'Paseo precioso con amigos'] }[l];
       for (let i = 1; i <= 12; i++) { const d = new Date(n.getFullYear(), n.getMonth(), n.getDate() - i); const s = 1 + ((i * 3) % 5);
