@@ -48,27 +48,69 @@ export function renderChartImage(chart, name) {
   ctx.font = `600 26px ${SANS}`;
   chart.elements.forEach((e, n) => { ctx.fillStyle = COLORS[e.el]; ctx.fillText(`${ELEMENTS[e.el].zh} ${ELEMENTS[e.el].name} ${e.pct}%`, 70 + n * 194, 1166); });
   // footer
-  ctx.fillStyle = '#7a2e2e'; ctx.fillRect(0, H - 120, W, 120);
-  ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.font = `600 34px ${SANS}`; ctx.fillText(t('Made with BaZi Academy – learn the Four Pillars'), W / 2, H - 48);
+  footer(ctx, W, H);
   return cv;
 }
+export const SITE_URL = 'baziacademy.app';
+function footer(ctx, W, H) {
+  ctx.fillStyle = '#7a2e2e'; ctx.fillRect(0, H - 130, W, 130);
+  ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.font = `600 32px ${SANS}`; ctx.fillText(t('Made with BaZi Academy – learn the Four Pillars'), W / 2, H - 76);
+  ctx.fillStyle = '#e9c46a'; ctx.font = `700 34px ${SANS}`; ctx.fillText(SITE_URL, W / 2, H - 30);
+}
+/** Wraps `text` into lines of at most `maxW` pixels; draws them from (x, y) and returns the y after the last line. */
+function wrap(ctx, text, x, y, maxW, lh, maxLines = 99) {
+  const words = String(text).split(/\s+/); let line = '', n = 0;
+  for (const w of words) {
+    const test = line ? line + ' ' + w : w;
+    if (ctx.measureText(test).width > maxW && line) { if (++n > maxLines) return y; ctx.fillText(line, x, y); y += lh; line = w; } else line = test;
+  }
+  if (line && n < maxLines) { ctx.fillText(line, x, y); y += lh; }
+  return y;
+}
 
-export async function shareChart(chart, name) {
-  const cv = renderChartImage(chart, name);
+/** The day card as an image: date, day pillar, stars, theme, good for / better avoid, lucky hours. */
+export function renderDayImage(d) {
+  const W = 1080, H = 1350;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#faf6ef'; ctx.fillRect(0, 0, W, H);
+  const g = ctx.createLinearGradient(0, 0, W, 300); g.addColorStop(0, '#7a2e2e'); g.addColorStop(1, '#4a1c1c');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, 300);
+  ctx.textAlign = 'left'; ctx.fillStyle = '#e9c46a'; ctx.font = `600 34px ${SANS}`; ctx.fillText(t('MY DAY CARD · 今日'), 70, 90);
+  ctx.fillStyle = '#fff'; ctx.font = `700 54px ${SANS}`; ctx.fillText(d.date, 70, 165);
+  ctx.font = `400 34px ${SANS}`; ctx.fillStyle = '#f3e6d8'; ctx.fillText(d.sub, 70, 222);
+  ctx.textAlign = 'right'; ctx.fillStyle = COLORS[d.el]; ctx.font = `700 150px ${SERIF}`; ctx.fillText(d.zh, W - 70, 230);
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#c9962b'; ctx.font = `400 64px ${SANS}`; ctx.fillText(d.stars, 70, 400);
+  const starsW = ctx.measureText(d.stars).width;
+  ctx.fillStyle = '#2b2420'; ctx.font = `700 40px ${SANS}`; ctx.fillText(d.label, 70 + starsW + 30, 395);
+  ctx.font = `700 50px ${SANS}`; let y = wrap(ctx, d.title, 70, 500, W - 140, 60, 2);
+  ctx.fillStyle = '#4a403a'; ctx.font = `400 34px ${SANS}`; y = wrap(ctx, d.text, 70, y + 10, W - 140, 46, 4);
+  y += 30; const colW = (W - 160) / 2;
+  const list = (title, items, x) => { let yy = y; ctx.fillStyle = '#2b2420'; ctx.font = `700 34px ${SANS}`; ctx.fillText(title, x, yy); yy += 52;
+    ctx.font = `400 31px ${SANS}`; ctx.fillStyle = '#4a403a'; for (const it of items.slice(0, 3)) yy = wrap(ctx, '• ' + it, x, yy, colW, 42, 2); return yy; };
+  y = Math.max(list('✅ ' + d.goodH, d.good, 70), list('⚠️ ' + d.avoidH, d.avoid, 90 + colW)) + 20;
+  if (d.extra) { ctx.fillStyle = '#7a2e2e'; ctx.font = `600 32px ${SANS}`; wrap(ctx, d.extra, 70, Math.min(y + 20, H - 200), W - 140, 44, 2); }
+  footer(ctx, W, H);
+  return cv;
+}
+async function shareCanvas(cv, filename, title, text) {
   const dataUrl = cv.toDataURL('image/png');
-  const text = t('My BaZi chart – made with BaZi Academy');
   const FS = plugin('Filesystem'), Share = plugin('Share');
   if (FS && Share) {
-    const { uri } = await FS.writeFile({ path: 'bazi-chart.png', data: dataUrl.split(',')[1], directory: 'CACHE' });
-    await Share.share({ title: t('My BaZi chart'), text, files: [uri], dialogTitle: t('Share your chart') }).catch(() => {});
+    const { uri } = await FS.writeFile({ path: filename, data: dataUrl.split(',')[1], directory: 'CACHE' });
+    await Share.share({ title, text, files: [uri], dialogTitle: title }).catch(() => {});
     return 'shared';
   }
   const blob = await new Promise((res) => cv.toBlob(res, 'image/png'));
-  const file = new File([blob], 'bazi-chart.png', { type: 'image/png' });
-  if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title: t('My BaZi chart'), text }).catch(() => {}); return 'shared'; }
-  const a = document.createElement('a'); a.href = dataUrl; a.download = 'bazi-chart.png'; a.click();
+  const file = new File([blob], filename, { type: 'image/png' });
+  if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title, text }).catch(() => {}); return 'shared'; }
+  const a = document.createElement('a'); a.href = dataUrl; a.download = filename; a.click();
   return 'downloaded';
 }
+export const shareDay = (d) => shareCanvas(renderDayImage(d), 'bazi-day-card.png', t('My BaZi day card'), `${t('My day card – made with BaZi Academy')} https://${SITE_URL}`);
+
+export const shareChart = (chart, name) => shareCanvas(renderChartImage(chart, name), 'bazi-chart.png', t('My BaZi chart'), `${t('My BaZi chart – made with BaZi Academy')} https://${SITE_URL}`);
 
 /** Save/share a text file (backup). Native: share sheet; browser: download. */
 export async function shareTextFile(filename, text, mime = 'application/json') {

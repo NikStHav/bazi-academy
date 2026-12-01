@@ -13,7 +13,7 @@ import { searchPlaces, utcOffsetFor, countryName, tzUncertain } from './places.j
 import { dayInfo, findDays, ACTIVITIES, OFFICERS, RATING_LABEL } from './almanac.js';
 import { compare, idealMatch } from './compat.js';
 import * as notify from './notify.js';
-import { shareChart, shareTextFile } from './share.js';
+import { shareChart, shareTextFile, shareDay } from './share.js';
 import { dayEvents, lunarDate, moonAge, MONTH_NAMES } from './lunar.js';
 import { KINDS, collectEvents, buildIcs } from './ics.js';
 import { findStars, STARS, pillarListText } from './shensha.js';
@@ -618,7 +618,7 @@ const routes = {
     renderWidgets(view);
     // 5 questions from a pool of 20+; "Try again" keeps 3 and brings 2 new ones.
     const startQuiz = (retry) => runQuiz($('#lq-body'), lessonRound(l.id, 5, retry), (score) => {
-      if (score >= 3) { state.done[l.id] = true; save('done'); }
+      if (score >= 3) { state.done[l.id] = true; save('done'); maybeAskForReview(); }
       return `${score >= 3 ? t('Lesson completed ✓') : t('Read the lesson again and retry to complete it.')}<br><span class="small muted">${t('Try again: 3 questions stay, 2 new ones come in.')}</span>`;
     }, () => startQuiz(true));
     startQuiz(false);
@@ -1346,6 +1346,7 @@ function dayResultHtml(d, mine) {
       <p class="small muted">${t('The numbers are the points behind today’s stars.')} <a href="javascript:void 0" class="dc-how2">${t('How are the stars worked out?')} ›</a></p>
       <p class="small">${t('Learn more:')} <a href="#/lesson/tengods">${t('The Ten Gods')}</a> · <a href="#/lesson/interactions">${t('Branch Interactions')}</a> · <a href="#/lesson/useful">${t('Useful God & Balance')}</a></p>
     </details>
+    <button type="button" class="btn secondary block" id="dc-share">⇪ ${t('Share my day')}</button>
     <p class="small muted dc-note">${t('Same day, same result: BaZi calculates your day – it is not chance.')} <a href="javascript:void 0" id="dw-again">${t('Turn again')}</a></p>`;
 }
 function bindDayCard(d, now) {
@@ -1378,7 +1379,15 @@ function bindDayCard(d, now) {
     requestAnimationFrame(frame);
   };
   btn.addEventListener('click', spin);
-  res.addEventListener('click', (e) => { if (e.target.id === 'dw-again') spin(); else if (e.target.closest('#dc-how, .dc-how2')) openSheet(starsSheet(d)); });
+  res.addEventListener('click', async (e) => {
+    if (e.target.closest('#dc-share')) { const b = e.target.closest('#dc-share'); b.disabled = true;
+      const th = d.theme, good = th.do, avoid = th.avoid;
+      try { await shareDay({ date: now.toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long' }), sub: plainPillar(d.pillar.stem, d.pillar.branch), zh: pillarName(d.pillar), el: STEMS[d.pillar.stem].el,
+        stars: '★'.repeat(d.stars) + '☆'.repeat(5 - d.stars), label: t(STAR_LABEL[d.stars]), title: `${th.icon} ${d.personal ? th.title : t('{name} day', { name: th.title })}`, text: th.text.replace(/<[^>]+>/g, ''),
+        goodH: t('Good for'), avoidH: t('Better avoid'), good, avoid, extra: d.hours.length ? `🕐 ${t('Lucky hours:')} ${d.hours.map((h) => h.range).join(', ')}` : '' }); }
+      catch { alert(t('Sharing is not available on this device.')); }
+      b.disabled = false; return; }
+    if (e.target.id === 'dw-again') spin(); else if (e.target.closest('#dc-how, .dc-how2')) openSheet(starsSheet(d)); });
   if (state.settings.dayCard === key) finish();
 }
 
@@ -1490,6 +1499,14 @@ function bindJournalCard(now, daily) {
   let timer = 0;
   $('#jr-note')?.addEventListener('input', (e) => { clearTimeout(timer); timer = setTimeout(() => {
     if (!state.journal[k]) return; state.journal[k].n = e.target.value.slice(0, 300); save('journal'); }, 400); });
+}
+
+// ---------- store review: asked once, after the third completed lesson (the stores limit how often it may appear) ----------
+function maybeAskForReview() {
+  if (state.settings.reviewAsked || Object.keys(state.done).length < 3) return;
+  const R = plugin('InAppReview'); if (!R) return;
+  state.settings.reviewAsked = true; save('settings');
+  setTimeout(() => { R.requestReview().catch(() => {}); }, 1500);
 }
 
 // ---------- lunar calendar ----------

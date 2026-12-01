@@ -548,4 +548,8 @@ export const UI_3 = {
   "Hidden Stems, Day Master, Ten Gods, strength, interactions, symbolic stars, luck pillars, the useful god and the twelve growth stages – each with its quiz": "Verborgene Stämme, Tagesmeister, Zehn Götter, Stärke, Wechselwirkungen, Symbolsterne, Glückssäulen, der Nützliche Gott und die zwölf Wachstumsphasen – jeweils mit Quiz",
   "Lessons 1\u2013{n}": "Lektionen 1–{n}",
   "The apps for iPhone and Android launch in the coming weeks. Until then, the free part is here in your browser.": "Die Apps für iPhone und Android erscheinen in den nächsten Wochen. Bis dahin findest du den kostenlosen Teil hier im Browser.",
+  "MY DAY CARD · 今日": "MEINE TAGESKARTE · 今日",
+  "My BaZi day card": "Meine BaZi-Tageskarte",
+  "My day card – made with BaZi Academy": "Meine Tageskarte – erstellt mit BaZi Academy",
+  "Share my day": "Meinen Tag teilen",
 };
