@@ -3,7 +3,7 @@ import { t, lang, LOCALE, LANGS, langSetting, setLang } from './i18n.js';
 import { LESSONS } from './lessons.js';
 import { computeChart, tenGod, pillarName, pillarPinyin, pillarFromIndex, pillarsForNow, jieTermsOfYear,
   SEASON_PHASES, PILLAR_KEYS, PILLAR_LABEL } from './bazi.js';
-import { CATEGORIES, makeRound } from './quiz.js';
+import { CATEGORIES, makeRound, categoryOpen, CATEGORY_LESSON } from './quiz.js';
 import { buildReading, namedChars } from './reading.js';
 import * as premium from './premium.js';
 import { plugin } from './cap.js';
@@ -699,11 +699,14 @@ const routes = {
       }, () => routes.quiz(cat));
       return;
     }
+    // Without Premium (and on the website) only the content of the free lessons is practised.
+    const freeSet = premium.isPremium() ? null : new Set(LESSONS.filter((_, i) => !premium.lessonIsLocked(i)).map((l) => l.id));
+    if (cat && CATEGORIES[cat] && !categoryOpen(cat, freeSet)) { go('#/premium', true); return; }
     if (cat && (CATEGORIES[cat] || cat === 'mixed')) {
       const name = cat === 'mixed' ? t('Mixed') : CATEGORIES[cat].name;
       setTitle(t('Quiz: {name}', { name }), true);
       view.innerHTML = '<div class="card" id="qz"></div>';
-      runQuiz($('#qz'), makeRound(cat, 10), (score) => {
+      runQuiz($('#qz'), makeRound(cat, 10, freeSet), (score) => {
         const prev = state.best[cat] || 0;
         if (score > prev) { state.best[cat] = score; save('best'); }
         return score > prev && prev ? t('New personal best! 🎉') : score === 10 ? t('Perfect score! 🎉') : t('Best: {n}/10', { n: Math.max(score, prev) });
@@ -729,7 +732,7 @@ const routes = {
       <h3 class="sec-head">${t('Endless practice')}</h3>
       <p class="small muted" style="margin-top:-4px">${t("Endless practice: every round has 10 freshly generated questions.")}</p>
       <div class="cat-grid">${cats.map(([k, c]) => `<button class="cat" data-cat="${k}"><div class="zh">${c.zh}</div><div><b>${c.name}</b></div>
-        <div class="best">${bestTxt(k)}</div>${AFTER[k] && !state.done[AFTER[k]] ? `<div class="small muted">💡 ${t('Tip: read lesson {n} first', { n: lessonNo(AFTER[k]) })}</div>` : ''}</button>`).join('')}</div>`;
+        <div class="best">${categoryOpen(k, freeSet) ? bestTxt(k) : `🔒 ${premium.WEB ? t('In the app') : t('Premium')}`}</div>${categoryOpen(k, freeSet) && AFTER[k] && !state.done[AFTER[k]] ? `<div class="small muted">💡 ${t('Tip: read lesson {n} first', { n: lessonNo(AFTER[k]) })}</div>` : ''}${!freeSet || !['terms', 'mixed'].includes(k) ? '' : `<div class="small muted">${t('Lessons 1–{n}', { n: premium.FREE_LESSONS })}</div>`}</button>`).join('')}</div>`;
     view.querySelectorAll('[data-cat]').forEach((b) => b.addEventListener('click', () => go('#/quiz/' + b.dataset.cat)));
   },
 

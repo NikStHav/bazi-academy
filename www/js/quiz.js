@@ -80,23 +80,32 @@ export const CATEGORIES = {
       return mc(t('Which Ten God stands for: {m}?', { m: godMeaning(g) }), g.name, GODS().map((x) => x.name), `${g.name} ${g.zh}: ${g.desc}`); },
   ] },
   terms: { name: t('Terms'), zh: '术语', gens: [
-    () => { const g = pick(GLOSSARY);
-      return mc(t('What does “{term}” mean?', { term: g.term }), g.short, GLOSSARY.map((x) => x.short), `${g.term} ${g.zh}: ${g.short}`); },
-    () => { const g = pick(GLOSSARY);
-      return mc(t('Which term means: {short}', { short: g.short }), g.term, GLOSSARY.map((x) => x.term), `${g.term} ${g.zh} (${g.py}).`); },
-    () => { const g = pick(GODS());
+    () => { const pool = termPool(); const g = pick(pool);
+      return mc(t('What does “{term}” mean?', { term: g.term }), g.short, pool.map((x) => x.short), `${g.term} ${g.zh}: ${g.short}`); },
+    () => { const pool = termPool(); const g = pick(pool);
+      return mc(t('Which term means: {short}', { short: g.short }), g.term, pool.map((x) => x.term), `${g.term} ${g.zh} (${g.py}).`); },
+    () => { if (allowedLessons && !allowedLessons.has('tengods')) return null; const g = pick(GODS());
       return mc(t('What does the Ten God “{g}” stand for?', { g: g.name }), godMeaning(g), GODS().map(godMeaning), `${g.name} ${g.zh}: ${g.desc}`); },
   ] },
 };
 
-export function makeRound(category, count = 10) {
-  const cats = category === 'mixed' ? Object.keys(CATEGORIES) : [category];
+// Which lesson each practice topic belongs to – without Premium only topics of the free lessons are offered.
+export const CATEGORY_LESSON = { elements: 'elements', stems: 'stems', branches: 'branches', hidden: 'hidden', tengods: 'tengods' };
+let allowedLessons = null; // Set of lesson ids whose content may be asked, or null for everything
+const termPool = () => (allowedLessons ? GLOSSARY.filter((g) => !g.lesson || allowedLessons.has(g.lesson)) : GLOSSARY);
+/** A topic is open if it has no lesson of its own or its lesson is allowed. */
+export const categoryOpen = (k, allowed) => !allowed || !CATEGORY_LESSON[k] || allowed.has(CATEGORY_LESSON[k]);
+
+/** `allowed`: optional Set of lesson ids (the free lessons) – questions about other lessons are left out. */
+export function makeRound(category, count = 10, allowed = null) {
+  allowedLessons = allowed;
+  const cats = category === 'mixed' ? Object.keys(CATEGORIES).filter((k) => categoryOpen(k, allowed)) : [category];
   const qs = [];
   const seen = new Set();
   let guard = 0;
   while (qs.length < count && guard++ < 200) {
     const q = pick(CATEGORIES[pick(cats)].gens)();
-    if (seen.has(q.q)) continue;
+    if (!q || seen.has(q.q)) continue;
     seen.add(q.q); qs.push(q);
   }
   return qs;

@@ -546,4 +546,5 @@ export const UI_3 = {
   "Underline terms": "Begriffe unterstreichen",
   "Find good days for weddings, moving, contracts, launches, travel and renovation – personalised to your chart, and coloured in the calendar": "Finde gute Tage für Hochzeit, Umzug, Verträge, Eröffnungen, Reisen und Renovierung – passend zu deinem Horoskop und farbig im Kalender",
   "Hidden Stems, Day Master, Ten Gods, strength, interactions, symbolic stars, luck pillars, the useful god and the twelve growth stages – each with its quiz": "Verborgene Stämme, Tagesmeister, Zehn Götter, Stärke, Wechselwirkungen, Symbolsterne, Glückssäulen, der Nützliche Gott und die zwölf Wachstumsphasen – jeweils mit Quiz",
+  "Lessons 1\u2013{n}": "Lektionen 1–{n}",
 };
