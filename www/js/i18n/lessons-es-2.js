@@ -43,16 +43,16 @@ export const LESSONS_2 = [
 <div data-widget="tengods"></div>
 <h3>Cinco grupos</h3>
 <ul>
-<li><b>Compañeros</b> (mismo elemento) – Amigo, Rival: el yo, los iguales</li>
-<li><b>Expresión</b> (lo que produzco) – Dios de la Comida, Rebelde (en los textos clásicos «Oficial Herido»): expresión, talento</li>
+<li><b>Compañeros</b> (mismo elemento) – Amigo, Robo de Riqueza: el yo, los iguales</li>
+<li><b>Expresión</b> (lo que produzco) – Dios de la Comida, Oficial Hiriente: expresión, talento</li>
 <li><b>Riqueza</b> (lo que controlo) – Riqueza Directa e Indirecta: dinero, recursos</li>
-<li><b>Poder</b> (lo que me controla) – Autoridad Directa, Autoridad Indirecta (tradicionalmente «Siete Asesinos»): profesión, disciplina</li>
+<li><b>Poder</b> (lo que me controla) – Oficial Directo, Siete Asesinos (también: Oficial Indirecto): profesión, disciplina</li>
 <li><b>Recursos</b> (lo que me produce) – Recurso Directo e Indirecto: conocimiento, apoyo</li>
 </ul>
 <div data-widget="tengod-trainer"></div>`,
     quiz: [
-      { q: 'Para un Maestro del Día 甲, ¿qué es 丙?', options: ['Rebelde', 'Dios de la Comida', 'Riqueza Directa', 'Amigo'], answer: 1, explain: 'La Madera produce el Fuego, ambos Yang → Dios de la Comida.' },
-      { q: 'Para un Maestro del Día 庚, ¿qué es 丁?', options: ['Autoridad Indirecta', 'Autoridad Directa', 'Recurso Directo', 'Rival'], answer: 1, explain: 'El Fuego controla el Metal, polaridad opuesta → Autoridad Directa.' },
+      { q: 'Para un Maestro del Día 甲, ¿qué es 丙?', options: ['Oficial Hiriente', 'Dios de la Comida', 'Riqueza Directa', 'Amigo'], answer: 1, explain: 'La Madera produce el Fuego, ambos Yang → Dios de la Comida.' },
+      { q: 'Para un Maestro del Día 庚, ¿qué es 丁?', options: ['Siete Asesinos', 'Oficial Directo', 'Recurso Directo', 'Robo de Riqueza'], answer: 1, explain: 'El Fuego controla el Metal, polaridad opuesta → Oficial Directo.' },
       { q: 'La estrella de Recurso es el elemento que …', options: ['controlo', 'me controla', 'me produce', 'produzco'], answer: 2, explain: 'El Recurso (印) produce al Maestro del Día.' },
     ],
   },

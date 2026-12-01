@@ -49,7 +49,7 @@ export const MONTH_TEXT = {
 };
 
 export const ROLE = {
-  F: 'ein ebenbürtiger Freund – eine Bindung wie unter Freunden', RW: 'ein lebhafter Rivale-Partner, der dich herausfordert und belebt',
+  F: 'ein ebenbürtiger Freund – eine Bindung wie unter Freunden', RW: 'ein lebhafter, ehrgeiziger Partner, der dich herausfordert und belebt',
   EG: 'jemand, den du gern umsorgst und mit dem du entspannst', HO: 'jemand, der deine ausdrucksstarke, rebellische Seite hervorlockt',
   IW: 'eine aufregende Quelle von Chancen und Spaß', DW: 'ein beständiger, praktischer Partner – klassisch der Ehefrau-Stern für Männer',
   '7K': 'eine starke, fordernde Präsenz, die dich antreibt', DO: 'ein stabilisierender, verantwortungsvoller Einfluss – klassisch der Ehemann-Stern für Frauen',

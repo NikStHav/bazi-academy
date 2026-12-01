@@ -117,9 +117,12 @@ function branchSheet(b) {
     <tr><th>${t("Three Harmony")}</th><td>${threeHarmony(b)}</td></tr></table>
     <p class="small muted">${lifeSentence(b)} <a href="#/lesson/interactions">${t('Why?')}</a></p>`;
 }
+// English names as used in most BaZi books – shown in German and Spanish for comparison with the literature.
+const GOD_EN = { F: 'Friend', RW: 'Rob Wealth', EG: 'Eating God', HO: 'Hurting Officer', IW: 'Indirect Wealth', DW: 'Direct Wealth', '7K': 'Seven Killings', DO: 'Direct Officer', IR: 'Indirect Resource', DR: 'Direct Resource' };
 function godSheet(key) {
   const g = TEN_GODS[key];
-  return `<h2>${g.name} <span style="font-family:var(--serif)">${g.zh}</span></h2><p class="muted">${g.py} · ${g.rel}</p><p>${g.desc}</p>`;
+  return `<h2>${g.name} <span style="font-family:var(--serif)">${g.zh}</span></h2><p class="muted">${g.py} · ${g.rel}</p><p>${g.desc}</p>
+    ${lang === 'en' ? '' : `<p class="small muted">${t('In English-language BaZi books: {name}', { name: `<i>${GOD_EN[key]}</i>` })}</p>`}`;
 }
 
 // ---------- enlarged lesson pictures ----------

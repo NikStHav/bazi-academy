@@ -6,6 +6,7 @@ import { tenGod, seasonPhase, SEASON_PHASES, pillarFromIndex, pillarName } from 
 import { STARS } from './shensha.js';
 import { STAGES, stageBranch, stageOf } from './stages.js';
 import { LESSONS } from './lessons.js';
+import { godMeaning } from './quiz.js';
 import { t } from './i18n.js';
 
 const rnd = (n) => Math.floor(Math.random() * n);
@@ -120,6 +121,8 @@ const GEN = {
     ...range(20).map((k) => { const dm = (k * 3) % 10, s = (k * 7 + 1) % 10; const g = TEN_GODS[tenGod(dm, s)];
       return mc(t('Day Master {dm}. What is {s}?', { dm: sL(dm), s: sL(s) }), g.name, GOD_NAMES, `${polEl(dm)} – ${polEl(s)}: ${g.rel} → ${g.name}.`); }),
     ...Object.values(TEN_GODS).map((g) => mc(t('Which Ten God is defined as “{rel}”?', { rel: g.rel }), g.name, GOD_NAMES, `${g.name} ${g.zh}: ${g.rel}.`)),
+    ...Object.values(TEN_GODS).map((g) => mc(t('What does the Ten God “{g}” stand for?', { g: g.name }), godMeaning(g), Object.values(TEN_GODS).map(godMeaning), `${g.name} ${g.zh}: ${g.desc}`)),
+    ...Object.values(TEN_GODS).map((g) => mc(t('Which Ten God stands for: {m}?', { m: godMeaning(g) }), g.name, GOD_NAMES, `${g.name} ${g.zh}: ${g.desc}`)),
   ],
   strength: () => [
     ...range(5).flatMap((dmEl) => [[0, 'Spring'], [1, 'Summer'], [3, 'Autumn'], [4, 'Winter']].map(([sEl]) => { const ph = seasonPhase(dmEl, sEl);

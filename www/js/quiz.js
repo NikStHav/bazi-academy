@@ -1,6 +1,7 @@
 import { STEMS, BRANCHES, ELEMENTS, TEN_GODS } from './data.js';
 import { tenGod } from './bazi.js';
 import { t } from './i18n.js';
+import { GLOSSARY } from './glossary.js';
 
 const rnd = (n) => Math.floor(Math.random() * n);
 const pick = (arr) => arr[rnd(arr.length)];
@@ -18,6 +19,9 @@ const stemLabel = (s) => `${STEMS[s].zh} ${STEMS[s].py}`;
 const branchLabel = (b) => `${BRANCHES[b].zh} ${BRANCHES[b].py}`;
 const polEl = (s) => t(STEMS[s].yang ? 'Yang {el}' : 'Yin {el}', { el: ELEMENTS[STEMS[s].el].name });
 const elNames = ELEMENTS.map((e) => e.name);
+/** What a Ten God stands for, in a few words: the first sentence of its description. */
+export const godMeaning = (g) => g.desc.split(/(?<=\.)\s/)[0].replace(/\.$/, '');
+const GODS = () => Object.values(TEN_GODS);
 
 export const CATEGORIES = {
   elements: { name: t('Five Elements'), zh: '五行', gens: [
@@ -70,6 +74,18 @@ export const CATEGORIES = {
     () => { const dm = rnd(10), k = pick(Object.keys(TEN_GODS)); const s = [...Array(10).keys()].find((i) => tenGod(dm, i) === k);
       return mc(t('Day Master {dm}. Which stem is its {god}?', { dm: stemLabel(dm), god: TEN_GODS[k].name }), stemLabel(s), STEMS.map((_, i) => stemLabel(i)),
         t('{s} is the {god} of {dm}.', { s: STEMS[s].zh, god: TEN_GODS[k].name, dm: STEMS[dm].zh })); },
+    () => { const g = pick(GODS());
+      return mc(t('What does the Ten God “{g}” stand for?', { g: g.name }), godMeaning(g), GODS().map(godMeaning), `${g.name} ${g.zh}: ${g.desc}`); },
+    () => { const g = pick(GODS());
+      return mc(t('Which Ten God stands for: {m}?', { m: godMeaning(g) }), g.name, GODS().map((x) => x.name), `${g.name} ${g.zh}: ${g.desc}`); },
+  ] },
+  terms: { name: t('Terms'), zh: '术语', gens: [
+    () => { const g = pick(GLOSSARY);
+      return mc(t('What does “{term}” mean?', { term: g.term }), g.short, GLOSSARY.map((x) => x.short), `${g.term} ${g.zh}: ${g.short}`); },
+    () => { const g = pick(GLOSSARY);
+      return mc(t('Which term means: {short}', { short: g.short }), g.term, GLOSSARY.map((x) => x.term), `${g.term} ${g.zh} (${g.py}).`); },
+    () => { const g = pick(GODS());
+      return mc(t('What does the Ten God “{g}” stand for?', { g: g.name }), godMeaning(g), GODS().map(godMeaning), `${g.name} ${g.zh}: ${g.desc}`); },
   ] },
 };
 

@@ -635,4 +635,10 @@ export const UI_3 = {
   "Match": "Afinidad",
   "Got it": "Entendido",
   "Words with a dotted line can be tapped for a short explanation.": "Las palabras con una línea de puntos se pueden tocar para ver una breve explicación.",
+  "Terms": "Términos",
+  "What does the Ten God “{g}” stand for?": "¿Qué representa el Dios «{g}»?",
+  "Which Ten God stands for: {m}?": "¿Qué Dios representa: {m}?",
+  "What does “{term}” mean?": "¿Qué significa «{term}»?",
+  "Which term means: {short}": "¿Qué término significa: {short}",
+  "In English-language BaZi books: {name}": "En los libros de BaZi en inglés: {name}",
 };

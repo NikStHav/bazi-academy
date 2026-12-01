@@ -180,13 +180,13 @@ const LESSONS_EN = [
 <li><b>Companions</b> (same element) – Friend, Rob Wealth: self, peers</li>
 <li><b>Output</b> (I produce) – Eating God, Hurting Officer: expression, talent</li>
 <li><b>Wealth</b> (I control) – Direct & Indirect Wealth: money, resources</li>
-<li><b>Power</b> (controls me) – Direct Officer, Indirect Officer (traditionally “Seven Killings”): career, discipline</li>
+<li><b>Power</b> (controls me) – Direct Officer, Seven Killings (also: Indirect Officer): career, discipline</li>
 <li><b>Resource</b> (produces me) – Direct & Indirect Resource: knowledge, support</li>
 </ul>
 <div data-widget="tengod-trainer"></div>`,
     quiz: [
       { q: 'For a 甲 Day Master, what is 丙?', options: ['Hurting Officer', 'Eating God', 'Direct Wealth', 'Friend'], answer: 1, explain: 'Wood produces Fire, both Yang → Eating God.' },
-      { q: 'For a 庚 Day Master, what is 丁?', options: ['Indirect Officer', 'Direct Officer', 'Direct Resource', 'Rob Wealth'], answer: 1, explain: 'Fire controls Metal, opposite polarity → Direct Officer.' },
+      { q: 'For a 庚 Day Master, what is 丁?', options: ['Seven Killings', 'Direct Officer', 'Direct Resource', 'Rob Wealth'], answer: 1, explain: 'Fire controls Metal, opposite polarity → Direct Officer.' },
       { q: 'The Resource star is the element that …', options: ['I control', 'controls me', 'produces me', 'I produce'], answer: 2, explain: 'Resource (印) produces the Day Master.' },
     ],
   },
