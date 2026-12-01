@@ -78,9 +78,9 @@ Put your contact email into `docs/index.html` and `docs/privacy.html`, then enab
 Free GitHub Pages needs a public repository; otherwise host these two pages elsewhere.
 
 **Promotional text** (≤170, can be changed anytime):
-> Understand the Four Pillars of Destiny step by step: 16 lessons, an accurate chart calculator, 60 day-pillar profiles, a lunar calendar and quizzes. Free to try, private, no ads.
+> Learn BaZi step by step: 16 illustrated lessons with quizzes, tap-to-explain terms, an accurate chart, a daily day card and a day journal. Free to try, no ads.
 
-**Description:** use the full description from `PLAY_STORE.md`. It works unchanged.
+**Description:** use the full description from `PLAY_STORE.md` (≤4000 characters, fits unchanged).
 
 **Screenshots**: ready in `store-screenshots/en/` (German: `store-screenshots/de/`):
 - `ios-6.9in/` (1320×2868): upload for the **6.9" iPhone** display size (required). Apple scales them down for smaller iPhones.
@@ -131,7 +131,7 @@ App Store Connect → your app → *App Information* → **Localizable Informati
 | Privacy Policy URL | `https://baziacademy.app/datenschutz.html` |
 
 **Promotional text:**
-> Die Vier Säulen des Schicksals Schritt für Schritt verstehen: 16 Lektionen, genauer Rechner, 60 Tagessäulen-Profile, Mondkalender und Quizze. Kostenlos testen, privat, ohne Werbung.
+> BaZi Schritt für Schritt lernen: 16 bebilderte Lektionen mit Quiz, Begriffe per Tipp erklärt, genaues Horoskop, Tageskarte und Tagebuch. Kostenlos testen, ohne Werbung.
 
 **Description:** use the German full description from `PLAY_STORE.md`. Screenshots: `store-screenshots/de/ios-6.9in/`.
 
@@ -147,6 +147,6 @@ App Store Connect → your app → *App Information* → **Localizable Informati
 | Privacy Policy URL | `https://baziacademy.app/privacidad.html` |
 
 **Promotional text:**
-> Entiende paso a paso los Cuatro Pilares del Destino: 16 lecciones, calculadora precisa, 60 perfiles de pilares del día, calendario lunar y cuestionarios. Pruébala gratis.
+> Aprende BaZi paso a paso: 16 lecciones ilustradas con cuestionarios, términos explicados con un toque, carta precisa, tarjeta del día y diario. Pruébala gratis.
 
 **Description:** use the Spanish full description from `PLAY_STORE.md`. Screenshots: `store-screenshots/es/ios-6.9in/`.

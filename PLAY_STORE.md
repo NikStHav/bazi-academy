@@ -64,68 +64,57 @@ To test without being charged, add your Google account under *Settings → Licen
 > Learn Chinese astrology: Four Pillars, Five Elements, Ten Gods & chart calculator
 
 **Full description:**
-> Discover BaZi (八字), the Four Pillars of Destiny, one of the great classical systems of Chinese astrology, step by step.
+> Discover BaZi (八字), the Four Pillars of Destiny, one of the great classical systems of Chinese astrology – step by step, in plain words.
 >
-> LEARN
-> 15 clear lessons take you from the foundations to real chart analysis:
-> • Yin & Yang and the Five Elements (Wood, Fire, Earth, Metal, Water)
-> • The 10 Heavenly Stems and 12 Earthly Branches
-> • The 60 Jiazi cycle and the solar calendar (solar terms)
+> LEARN STEP BY STEP
+> 16 short lessons take you from zero to real chart analysis:
+> • Yin & Yang, the Five Elements and their cycles
+> • The 10 Heavenly Stems and 12 Earthly Branches – as pictures and on an interactive zodiac wheel
+> • The 60 Jiazi cycle, Na Yin and the solar calendar
 > • Hidden stems, the Day Master and the Ten Gods
-> • Seasonal strength, clashes and combinations, symbolic stars (Nobleman, Peach Blossom, Travelling Horse …), luck pillars, the useful god
-> Every lesson includes interactive diagrams and a short quiz.
+> • Seasonal strength, clashes and harmonies – including how the Three Harmonies really work
+> • Symbolic stars, luck pillars, the useful god
+> • Advanced: the twelve growth stages (十二长生) on an interactive wheel for every stem
+> Every lesson ends with a 5-question quiz drawn from a pool of 20+ questions – “Try again” swaps in new ones.
 >
-> CALCULATE
+> NEVER LOST IN JARGON
+> Tap any dotted word for a plain explanation; the lines disappear once you know a word. A glossary explains every term, and lessons end with “See it in your own chart”.
+>
+> YOUR CHART
 > An accurate Four Pillars calculator based on the real solar terms:
-> • Year, month, day and hour pillars
-> • Birthplace search: time zone, historical daylight saving and true solar time set automatically
-> • Ten Gods for every stem and hidden stem
-> • Five Elements balance and Day Master strength
-> • Clashes, harmonies, punishments and harms
-> • 10-year luck pillars with starting age
-> • Growth stages (長生 cycle) of the Day Master in every pillar
-> Tap any character to learn what it means.
+> • Birthplace search – time zone, historical daylight saving and true solar time set automatically
+> • Simple view for beginners, Detailed view with the Ten Gods, Na Yin and growth stages
+> • Chart · Elements · Luck tabs, with an “In a nutshell” summary
+> • Your four pillars in plain words: each area of life and what its Ten God means
+> • Five Elements balance, Day Master strength – borderline charts honestly show both readings
+> • Your elements in daily life: colours, directions and numbers, with the reason why
+> • Clashes, harmonies, symbolic stars and 10-year luck pillars
+> Cross-checked against an established reference library.
 >
-> YOUR DAY PILLAR
-> A personal profile for each of the 60 day pillars: character, strengths, relationships and the spouse palace.
+> YOUR DAY
+> Turn the wheel of the 60 days: your day card shows the theme of the day, what to do and avoid, lucky hours, colour and direction – and “Why?” explains the BaZi behind it. Rate your day with one tap in the day journal: after a few days you see how your days compare with the day card – the best way to test BaZi for yourself.
+>
+> PLAN GOOD DAYS
+> Choose moving house, a wedding, a contract, a launch, a journey or a renovation, and the calendar colours every day: good, neutral, less suited or clashing with your chart.
 >
 > PRACTISE
-> Endless quiz rounds on elements, stems, branches, hidden stems and Ten Gods.
+> A quiz for every lesson, plus endless rounds on elements, stems, branches, hidden stems, Ten Gods and the meaning of all terms.
 >
-> LOVE & COMPATIBILITY
-> Compare two charts – Day Masters, spouse palaces, zodiac animals and element balance – or quickly check someone new by date of birth. Discover your ideal match: which Day Masters, zodiac animals and elements suit you best.
->
-> YOUR DAY CARD
-> Turn the wheel of the 60 days: it stops on today’s pillar and shows your day at a glance – stars, the theme of the day, what to do and what to avoid, lucky hours, colour and direction. Tap “Why?” to see the BaZi behind it, step by step.
->
-> TODAY & ALMANAC
-> Today’s pillars, the Day Officer of the traditional Chinese almanac (Tong Shu) with what the day suits and what to avoid, your personal clash days, and an optional daily tip notification. Plan weddings, moves, contracts, launches and journeys on good days.
->
-> CHINESE CLOCK
-> The 12 double hours (時辰) live: the current hour pillar, lucky hours of the day (Yellow and Black Path) and what each hour means for you.
->
-> INFLUENCES & LIFE TIMELINE
-> See how any day, month or year interacts with your chart, and your whole life at a glance: every luck pillar and year rated, with your current phase highlighted.
->
-> LUNAR CALENDAR
-> The Chinese lunar calendar with all 24 solar terms – equinoxes and solstices included – new and full moons with exact times, and traditional festivals such as Chinese New Year, Lantern, Dragon Boat and Mid-Autumn.
->
-> YEAR AHEAD
-> Your annual pillar and all 12 months: themes, best months and activated stars.
->
-> CHARTS, SHARE & BACKUP
-> Save charts for family, partners and friends in groups with notes. Share a chart as a beautiful image, export lunar dates to your phone calendar, and move everything to a new phone with a backup file.
->
-> EASY TO USE
-> A built-in guide shows how to get the most out of every feature. Adjustable text size, dark mode, English, German and Spanish.
+> MORE
+> • Love & compatibility: compare two charts or check someone new by date of birth, and see your ideal match
+> • Year ahead: your annual pillar and all 12 months
+> • Life timeline and influences of any date on your chart
+> • Chinese clock with the 12 double hours
+> • Lunar calendar with solar terms, moon phases and festivals – also as a subscription for your phone calendar
+> • 60 day-pillar profiles
 >
 > FREE TO TRY – ONE PURCHASE, NO SUBSCRIPTION
-> Lessons 1–7 with their quizzes, your own chart, the day card, the Chinese clock, the lunar calendar, the day journal and the glossary are free. One single purchase unlocks everything else forever: lessons 8–16, unlimited charts, the detailed chart reading (core nature, favourable elements, weak spots and how to balance them, career, relationships, current luck phase), compatibility, the year-ahead forecast, the life timeline and the date planner. No ads, no subscription.
+> Lessons 1–7 with their quizzes, your own chart, the day card, the Chinese clock, the lunar calendar, the day journal and the glossary are free. One single purchase unlocks everything else forever: lessons 8–16, unlimited charts, the detailed chart reading, compatibility, the year ahead, the life timeline and the date planner.
 >
 > PRIVATE BY DESIGN
-> Works completely offline. No account, no ads, no tracking. Your birth data never leaves your phone.
+> Works completely offline. No account, no ads, no tracking. Your birth data never leaves your phone. English, German and Spanish, dark mode and adjustable text size.
 >
-> BaZi is a traditional cultural system. This app is for education and entertainment and does not replace professional advice.
+> BaZi is a traditional cultural system. This app is for learning and self-reflection and does not replace professional advice.
 
 **Graphics** (in `resources/`):
 - App icon 512×512: `play-icon-512.png`
@@ -165,61 +154,57 @@ In Play Console → *Grow users → Store presence → Main store listing* → *
 > Chinesische Astrologie lernen: Vier Säulen, Fünf Elemente, Zehn Götter, Rechner
 
 **Full description:**
-> Entdecke BaZi (八字), die Vier Säulen des Schicksals – eines der großen klassischen Systeme der chinesischen Astrologie – Schritt für Schritt.
+> Entdecke BaZi (八字), die Vier Säulen des Schicksals, eines der großen klassischen Systeme der chinesischen Astrologie – Schritt für Schritt und in einfachen Worten.
 >
-> LERNEN
-> 15 klare Lektionen führen dich von den Grundlagen bis zur echten Horoskop-Deutung:
-> • Yin & Yang und die Fünf Elemente (Holz, Feuer, Erde, Metall, Wasser)
-> • Die 10 Himmelsstämme und 12 Erdzweige
-> • Der 60er-Zyklus und der Sonnenkalender (Solarterme)
+> SCHRITT FÜR SCHRITT LERNEN
+> 16 kurze Lektionen führen dich von null bis zur echten Horoskop-Analyse:
+> • Yin & Yang, die Fünf Elemente und ihre Zyklen
+> • Die 10 Himmelsstämme und 12 Erdzweige – als Bilder und auf einem interaktiven Tierkreis-Rad
+> • Der 60er-Zyklus, Na Yin und der Sonnenkalender
 > • Verborgene Stämme, der Tagesmeister und die Zehn Götter
-> • Stärke und Jahreszeiten, Zusammenstöße und Kombinationen, Symbolsterne (Edler, Pfirsichblüte, Reisepferd …), Glückssäulen, der Nützliche Gott
-> Jede Lektion enthält interaktive Grafiken und ein kurzes Quiz.
+> • Stärke nach Jahreszeit, Zusammenstöße und Harmonien – auch, wie die Drei-Harmonien wirklich funktionieren
+> • Symbolsterne, Glückssäulen, der Nützliche Gott
+> • Für Fortgeschrittene: die zwölf Wachstumsphasen (十二长生) auf einem interaktiven Rad für jeden Stamm
+> Jede Lektion endet mit einem Quiz aus 5 Fragen aus einem Pool von 20+ Fragen – „Noch einmal“ bringt neue.
 >
-> BERECHNEN
+> NIE VERLOREN IM FACHJARGON
+> Tippe auf ein gepunktetes Wort, und es wird einfach erklärt; die Linien verschwinden, sobald du ein Wort kennst. Ein Glossar erklärt jeden Begriff, und jede Lektion endet mit „In deinem eigenen Horoskop ansehen“.
+>
+> DEIN HOROSKOP
 > Ein genauer Vier-Säulen-Rechner auf Basis der echten Solarterme:
-> • Jahres-, Monats-, Tages- und Stundensäule
-> • Geburtsort-Suche: Zeitzone, historische Sommerzeit und wahre Sonnenzeit werden automatisch gesetzt
-> • Zehn Götter für jeden Stamm und verborgenen Stamm
-> • Verteilung der Fünf Elemente und Stärke des Tagesmeisters
-> • Zusammenstöße, Harmonien, Strafen und Schäden
-> • Zehnjährige Glückssäulen mit Startalter
-> • Wachstumsphasen (長生-Zyklus) des Tagesmeisters in jeder Säule
+> • Geburtsort-Suche – Zeitzone, historische Sommerzeit und wahre Sonnenzeit werden automatisch gesetzt
+> • Ansicht „Einfach“ für Einsteiger, „Ausführlich“ mit Zehn Göttern, Na Yin und Wachstumsphasen
+> • Tabs Horoskop · Elemente · Glück, mit einer Zusammenfassung „Auf einen Blick“
+> • Deine vier Säulen in einfachen Worten: jeder Lebensbereich und was sein Zehn-Gott bedeutet
+> • Verteilung der Fünf Elemente, Stärke des Tagesmeisters – Grenzfälle zeigen ehrlich beide Lesarten
+> • Deine Elemente im Alltag: Farben, Richtungen und Zahlen, mit Begründung
+> • Zusammenstöße, Harmonien, Symbolsterne und 10-jährige Glückssäulen
+> Gegen eine bewährte Referenz-Bibliothek geprüft.
 >
-> DEINE TAGESSÄULE
-> Ein persönliches Profil für jede der 60 Tagessäulen: Charakter, Stärken, Beziehungen und der Partnerpalast.
+> DEIN TAG
+> Dreh das Rad der 60 Tage: Deine Tageskarte zeigt das Thema des Tages, was du tun und lassen solltest, Glücksstunden, Farbe und Richtung – und „Warum?“ erklärt das BaZi dahinter. Bewerte deinen Tag mit einem Tipp im Tagebuch: Nach einigen Tagen siehst du, wie deine Tage zur Tageskarte passen – der beste Weg, BaZi selbst zu prüfen.
 >
-> DEINE TAGESKARTE
-> Dreh das Rad der 60 Tage: Es hält auf der heutigen Säule und zeigt deinen Tag auf einen Blick – Sterne, das Thema des Tages, was du tun und lassen solltest, Glücksstunden, Farbe und Richtung. Tippe auf „Warum?“, um das BaZi dahinter Schritt für Schritt zu sehen.
+> GUTE TAGE PLANEN
+> Wähle Umzug, Hochzeit, Vertrag, Eröffnung, Reise oder Renovierung, und der Kalender färbt jeden Tag ein: gut, neutral, weniger geeignet oder im Zusammenstoß mit deinem Horoskop.
 >
-> LIEBE & KOMPATIBILITÄT
-> Vergleiche zwei Horoskope oder prüfe eine neue Bekanntschaft per Geburtsdatum. Entdecke deinen idealen Partner: welche Tagesmeister, Tierkreiszeichen und Elemente am besten zu dir passen.
+> ÜBEN
+> Ein Quiz zu jeder Lektion, dazu endlose Runden zu Elementen, Stämmen, Zweigen, verborgenen Stämmen, Zehn Göttern und der Bedeutung aller Begriffe.
 >
-> HEUTE, ALMANACH & MONDKALENDER
-> Die Säulen des Tages, der Tagesbeamte des traditionellen chinesischen Almanachs (Tong Shu), deine persönlichen Zusammenstoß-Tage und ein optionaler Tagestipp. Der Mondkalender zeigt alle 24 Solarterme – inklusive Tagundnachtgleichen und Sonnenwenden –, Neu- und Vollmonde mit genauer Uhrzeit und traditionelle Feste. Erinnerungen und Export in deinen Kalender inklusive.
->
-> CHINESISCHE UHR
-> Die 12 Doppelstunden (時辰) live: die aktuelle Stundensäule, die Glücksstunden des Tages (Gelber und Schwarzer Pfad) und was jede Stunde für dich bedeutet.
->
-> EINFLÜSSE & LEBENSZEITLEISTE
-> Sieh, wie jeder Tag, Monat oder jedes Jahr auf dein Horoskop wirkt – und dein ganzes Leben auf einen Blick: alle Glückssäulen und Jahre bewertet, deine aktuelle Phase hervorgehoben.
->
-> JAHRESVORSCHAU
-> Deine Jahressäule und alle 12 Monate: Themen, beste Monate und aktivierte Sterne.
->
-> HOROSKOPE, TEILEN & BACKUP
-> Speichere Horoskope von Familie, Partnern und Freunden in Gruppen mit Notizen. Teile ein Horoskop als schönes Bild und übertrage alles per Backup-Datei auf ein neues Handy.
->
-> EINFACH ZU BEDIENEN
-> Eine eingebaute Anleitung zeigt, wie du jede Funktion optimal nutzt. Einstellbare Textgröße, dunkler Modus, Deutsch, Englisch und Spanisch.
+> UND MEHR
+> • Liebe & Kompatibilität: zwei Horoskope vergleichen oder jemanden Neuen per Geburtsdatum prüfen, dazu dein idealer Partner
+> • Jahresvorschau: deine Jahressäule und alle 12 Monate
+> • Lebenszeitleiste und Einflüsse jedes Datums auf dein Horoskop
+> • Chinesische Uhr mit den 12 Doppelstunden
+> • Mondkalender mit Solartermen, Mondphasen und Festen – auch als Abo für deinen Handykalender
+> • 60 Tagessäulen-Profile
 >
 > KOSTENLOS TESTEN – EIN KAUF, KEIN ABO
-> Die Lektionen 1–7 mit ihren Quiz, dein eigenes Horoskop, die Tageskarte, die Chinesische Uhr, der Mondkalender, das Tagebuch und das Glossar sind kostenlos. Ein einziger Kauf schaltet alles Weitere für immer frei: die Lektionen 8–16, unbegrenzte Horoskope, die ausführliche Deutung (Wesenskern, günstige Elemente, Schwachstellen und ihr Ausgleich, Beruf, Beziehungen, aktuelle Glücksphase), Kompatibilität, Jahresvorschau, Lebenszeitleiste und den Terminplaner. Keine Werbung, kein Abo.
+> Die Lektionen 1–7 mit ihren Quiz, dein eigenes Horoskop, die Tageskarte, die Chinesische Uhr, der Mondkalender, das Tagebuch und das Glossar sind kostenlos. Ein einziger Kauf schaltet alles Weitere für immer frei: die Lektionen 8–16, unbegrenzte Horoskope, die ausführliche Deutung, Kompatibilität, Jahresvorschau, Lebenszeitleiste und den Terminplaner.
 >
-> PRIVAT VON ANFANG AN
-> Funktioniert komplett offline. Kein Konto, keine Werbung, kein Tracking. Deine Geburtsdaten verlassen nie dein Handy.
+> PRIVAT VON GRUND AUF
+> Funktioniert komplett offline. Kein Konto, keine Werbung, kein Tracking. Deine Geburtsdaten verlassen nie dein Handy. Deutsch, Englisch und Spanisch, Dunkelmodus und einstellbare Schriftgröße.
 >
-> BaZi ist ein traditionelles Kultursystem. Diese App dient der Bildung und Unterhaltung und ersetzt keine professionelle Beratung.
+> BaZi ist ein traditionelles kulturelles System. Diese App dient dem Lernen und der Selbstreflexion und ersetzt keine professionelle Beratung.
 
 **Screenshots:** ready in `store-screenshots/de/android-phone/` (1080×1920). Upload `1-day-card` to `8-compatibility` under the German translation.
 
@@ -233,64 +218,56 @@ In Play Console → *Main store listing* → **Manage translations → Add your 
 > Aprende astrología china: Cuatro Pilares, Cinco Elementos y Diez Dioses
 
 **Full description:**
-> Descubre paso a paso el BaZi (八字), los Cuatro Pilares del Destino, uno de los grandes sistemas clásicos de la astrología china.
+> Descubre el BaZi (八字), los Cuatro Pilares del Destino, uno de los grandes sistemas clásicos de la astrología china – paso a paso y en palabras sencillas.
 >
-> APRENDE
-> 16 lecciones claras te llevan de los fundamentos al análisis real de una carta:
-> • El Yin y el Yang y los Cinco Elementos (Madera, Fuego, Tierra, Metal, Agua)
-> • Los 10 Tallos Celestiales y las 12 Ramas Terrestres
-> • El ciclo de los 60 Jiazi y el calendario solar (términos solares)
+> APRENDE PASO A PASO
+> 16 lecciones breves te llevan desde cero hasta el análisis real de una carta:
+> • El Yin y el Yang, los Cinco Elementos y sus ciclos
+> • Los 10 Tallos Celestiales y las 12 Ramas Terrestres – en imágenes y en una rueda interactiva del zodiaco
+> • El ciclo de los 60 Jiazi, el Na Yin y el calendario solar
 > • Los tallos ocultos, el Maestro del Día y los Diez Dioses
-> • Fuerza estacional, choques y combinaciones, estrellas simbólicas (Noble Celestial, Flor de Melocotón, Caballo Viajero …), pilares de la suerte, el Dios Útil
-> Cada lección incluye diagramas interactivos y un cuestionario, y puedes practicar con rondas de preguntas infinitas.
+> • La fuerza según la estación, choques y armonías – incluido cómo funcionan de verdad las Triples Armonías
+> • Estrellas simbólicas, pilares de la suerte, el Dios Útil
+> • Avanzado: las doce fases de crecimiento (十二长生) en una rueda interactiva para cada tallo
+> Cada lección termina con un cuestionario de 5 preguntas de un banco de más de 20 – «Intentar de nuevo» trae otras nuevas.
 >
-> CALCULA
+> SIN PERDERTE EN TECNICISMOS
+> Toca cualquier palabra subrayada con puntos y verás una explicación sencilla; las líneas desaparecen cuando ya conoces la palabra. Un glosario explica cada término, y cada lección termina con «Verlo en tu propia carta».
+>
+> TU CARTA
 > Una calculadora precisa de los Cuatro Pilares basada en los términos solares reales:
-> • Pilares del año, del mes, del día y de la hora
-> • Búsqueda del lugar de nacimiento: zona horaria, horario de verano histórico y hora solar verdadera, automáticamente
-> • Los Diez Dioses de cada tallo y tallo oculto
-> • Equilibrio de los Cinco Elementos y fuerza del Maestro del Día
-> • Choques, armonías, castigos y daños
-> • Pilares de la suerte de 10 años con edad de inicio
-> • Fases de crecimiento (ciclo 長生) del Maestro del Día en cada pilar
-> Toca cualquier carácter para saber lo que significa.
+> • Búsqueda del lugar de nacimiento – zona horaria, horario de verano histórico y hora solar verdadera, automáticos
+> • Vista «Sencilla» para principiantes y «Detallada» con los Diez Dioses, el Na Yin y las fases de crecimiento
+> • Pestañas Carta · Elementos · Suerte, con un resumen «En pocas palabras»
+> • Tus cuatro pilares en palabras sencillas: cada área de la vida y qué significa su Dios
+> • Equilibrio de los Cinco Elementos y fuerza del Maestro del Día – los casos límite muestran con honestidad ambas lecturas
+> • Tus elementos en el día a día: colores, direcciones y números, con el porqué
+> • Choques, armonías, estrellas simbólicas y pilares de la suerte de 10 años
+> Contrastada con una biblioteca de referencia consolidada.
 >
-> TU PILAR DEL DÍA
-> Un perfil personal para cada uno de los 60 pilares del día: carácter, fortalezas, relaciones y el palacio de la pareja.
+> TU DÍA
+> Gira la rueda de los 60 días: tu tarjeta del día muestra el tema del día, qué hacer y qué evitar, horas favorables, color y dirección – y «¿Por qué?» explica el BaZi que hay detrás. Valora tu día con un toque en el diario: tras unos días verás cómo encajan tus días con la tarjeta del día, la mejor forma de comprobar el BaZi por ti mismo.
 >
-> TU CARTA DEL DÍA
-> Gira la rueda de los 60 días: se detiene en el pilar de hoy y te muestra tu día de un vistazo – estrellas, el tema del día, qué hacer y qué evitar, horas de suerte, color y dirección. Toca «¿Por qué?» para ver paso a paso el BaZi que hay detrás.
+> PLANIFICA BUENOS DÍAS
+> Elige mudanza, boda, contrato, inauguración, viaje o reforma, y el calendario colorea cada día: bueno, neutral, menos indicado o en choque con tu carta.
 >
-> AMOR Y COMPATIBILIDAD
-> Compara dos cartas – Maestros del Día, palacios de la pareja, animales del zodiaco y equilibrio de elementos – o comprueba rápidamente a alguien nuevo con su fecha de nacimiento. Descubre tu pareja ideal: qué Maestros del Día, animales y elementos te convienen más.
+> PRACTICA
+> Un cuestionario para cada lección y rondas sin fin sobre elementos, tallos, ramas, tallos ocultos, Diez Dioses y el significado de todos los términos.
 >
-> HOY Y ALMANAQUE
-> Los pilares del día, el Oficial del Día del almanaque chino tradicional (Tong Shu) con lo que favorece y lo que conviene evitar, tus días de choque personales y un consejo diario opcional. Planifica bodas, mudanzas, contratos, lanzamientos y viajes en días buenos.
->
-> RELOJ CHINO
-> Las 12 horas dobles (時辰) en directo: el pilar de la hora actual, las horas de suerte del día (Camino Amarillo y Negro) y lo que significa cada hora para ti.
->
-> INFLUENCIAS Y LÍNEA DE LA VIDA
-> Mira cómo cualquier día, mes o año interactúa con tu carta, y toda tu vida de un vistazo: cada pilar de la suerte y cada año valorados, con tu fase actual resaltada.
->
-> CALENDARIO LUNAR
-> El calendario lunar chino con los 24 términos solares – equinoccios y solsticios incluidos –, lunas nuevas y llenas con hora exacta y fiestas tradicionales como el Año Nuevo Chino, la Fiesta de los Faroles, el Bote del Dragón y el Medio Otoño. Con recordatorios y exportación a tu calendario.
->
-> EL AÑO POR DELANTE
-> Tu pilar anual y los 12 meses: temas, mejores meses y estrellas activadas.
->
-> CARTAS, COMPARTIR Y COPIA DE SEGURIDAD
-> Guarda cartas de familia, parejas y amigos en grupos con notas. Comparte una carta como una bonita imagen y pásalo todo a un teléfono nuevo con un archivo de copia de seguridad.
->
-> FÁCIL DE USAR
-> Una guía integrada te muestra cómo sacar el máximo partido de cada función. Tamaño del texto ajustable, modo oscuro, español, inglés y alemán.
+> Y MÁS
+> • Amor y compatibilidad: compara dos cartas o comprueba a alguien nuevo por su fecha de nacimiento, y descubre tu pareja ideal
+> • Previsión del año: tu pilar anual y los 12 meses
+> • Línea de la vida e influencias de cualquier fecha en tu carta
+> • Reloj chino con las 12 horas dobles
+> • Calendario lunar con términos solares, fases de la luna y fiestas – también como suscripción para el calendario de tu móvil
+> • 60 perfiles de pilares del día
 >
 > PRUÉBALA GRATIS – UNA SOLA COMPRA, SIN SUSCRIPCIÓN
-> Las lecciones 1–7 con sus cuestionarios, tu propia carta, la tarjeta del día, el reloj chino, el calendario lunar, el diario y el glosario son gratis. Una única compra desbloquea todo lo demás para siempre: las lecciones 8–16, cartas ilimitadas, la lectura detallada, la compatibilidad, la previsión del año, la línea de la vida y el planificador de fechas. Sin anuncios ni suscripción.
+> Las lecciones 1–7 con sus cuestionarios, tu propia carta, la tarjeta del día, el reloj chino, el calendario lunar, el diario y el glosario son gratis. Una única compra desbloquea todo lo demás para siempre: las lecciones 8–16, cartas ilimitadas, la lectura detallada, la compatibilidad, la previsión del año, la línea de la vida y el planificador de fechas.
 >
 > PRIVADA POR DISEÑO
-> Funciona completamente sin conexión. Sin cuenta, sin anuncios, sin seguimiento. Tus datos de nacimiento nunca salen de tu teléfono.
+> Funciona totalmente sin conexión. Sin cuenta, sin anuncios, sin rastreo. Tus datos de nacimiento nunca salen de tu móvil. Español, inglés y alemán, modo oscuro y tamaño de letra ajustable.
 >
-> El BaZi es un sistema cultural tradicional. Esta app tiene fines educativos y de entretenimiento y no sustituye el asesoramiento profesional.
+> El BaZi es un sistema cultural tradicional. Esta app sirve para aprender y reflexionar y no sustituye el asesoramiento profesional.
 
 **Screenshots:** ready in `store-screenshots/es/android-phone/` (1080×1920). Upload `1-day-card` to `8-compatibility`.
