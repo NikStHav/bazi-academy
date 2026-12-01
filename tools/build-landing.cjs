@@ -37,6 +37,8 @@ const T = {
       ['Where is my data stored?', 'Only on your device. Nothing is sent to a server. See the <a href="privacy.html">privacy policy</a>.'],
       ['What does it cost?', 'The download is free: lessons 1–7 with their quizzes, your own chart, the day card, the calendar and the journal cost nothing. A single in-app purchase unlocks everything else – no subscription, no ads. The browser version contains the free part.'],
     ],
+    readH: 'Learn more about BaZi',
+    read: [['learn/what-is-bazi.html', 'What is BaZi?', 'The Four Pillars of Destiny explained simply'], ['learn/year-2027-fire-goat.html', '2027 – the year of the Fire Goat 丁未', 'When it starts and what it means for your Day Master'], ['day-pillars/', 'The 60 day pillars', 'Meaning and character of every day pillar'], ['learn/', 'All articles', 'Five Elements, BaZi year vs zodiac sign and more']],
     supportH: 'Support', support: 'Questions, bug reports or ideas? Write to us – we read every message:',
     disclaimer: 'BaZi is a traditional cultural system. This app is for learning, entertainment and self-reflection and is no substitute for professional medical, legal, financial or psychological advice.',
     privacy: 'Privacy policy', privacyFile: 'privacy.html', imprint: 'Impressum / legal notice', by: 'Published by NSH Holding GmbH',
@@ -67,6 +69,8 @@ const T = {
       ['Wo werden meine Daten gespeichert?', 'Nur auf deinem Gerät. Nichts wird an einen Server gesendet. Siehe <a href="datenschutz.html">Datenschutzerklärung</a>.'],
       ['Was kostet die App?', 'Der Download ist kostenlos: Die Lektionen 1–7 mit ihren Quiz, dein eigenes Horoskop, die Tageskarte, der Kalender und das Tagebuch kosten nichts. Ein einziger In-App-Kauf schaltet alles Weitere frei – kein Abo, keine Werbung. Die Browser-Version enthält den kostenlosen Teil.'],
     ],
+    readH: 'Mehr über BaZi',
+    read: [['de/lernen/was-ist-bazi.html', 'Was ist BaZi?', 'Die Vier Säulen des Schicksals einfach erklärt'], ['de/lernen/jahr-2027-feuer-ziege.html', '2027 – das Jahr der Feuer-Ziege 丁未', 'Wann es beginnt und was es für deinen Tagesmeister bedeutet'], ['de/tagessaeulen/', 'Die 60 Tagessäulen', 'Bedeutung und Charakter jeder Tagessäule'], ['de/lernen/', 'Alle Artikel', 'Fünf Elemente, BaZi-Jahr und Tierzeichen und mehr']],
     supportH: 'Support', support: 'Fragen, Fehler oder Ideen? Schreib uns – wir lesen jede Nachricht:',
     disclaimer: 'BaZi ist ein traditionelles kulturelles System. Diese App dient dem Lernen, der Unterhaltung und der Selbstreflexion und ersetzt keine professionelle medizinische, rechtliche, finanzielle oder psychologische Beratung.',
     privacy: 'Datenschutzerklärung', privacyFile: 'datenschutz.html', imprint: 'Impressum', by: 'Herausgegeben von der NSH Holding GmbH',
@@ -97,6 +101,8 @@ const T = {
       ['¿Dónde se guardan mis datos?', 'Solo en tu dispositivo. No se envía nada a ningún servidor. Consulta la <a href="privacidad.html">política de privacidad</a>.'],
       ['¿Cuánto cuesta?', 'La descarga es gratuita: las lecciones 1–7 con sus cuestionarios, tu propia carta, la tarjeta del día, el calendario y el diario no cuestan nada. Una única compra dentro de la app desbloquea todo lo demás – sin suscripción ni anuncios. La versión del navegador incluye la parte gratuita.'],
     ],
+    readH: 'Más sobre el BaZi',
+    read: [['es/aprender/que-es-bazi.html', '¿Qué es el BaZi?', 'Los Cuatro Pilares del Destino explicados de forma sencilla'], ['es/aprender/ano-2027-cabra-de-fuego.html', '2027 – el año de la Cabra de Fuego 丁未', 'Cuándo empieza y qué significa para tu Maestro del Día'], ['es/pilares-del-dia/', 'Los 60 pilares del día', 'Significado y carácter de cada pilar del día'], ['es/aprender/', 'Todos los artículos', 'Cinco Elementos, año BaZi y signo del zodiaco y más']],
     supportH: 'Soporte', support: '¿Preguntas, errores o ideas? Escríbenos – leemos todos los mensajes:',
     disclaimer: 'El BaZi es un sistema cultural tradicional. Esta app sirve para aprender, entretenerse y reflexionar, y no sustituye el asesoramiento profesional médico, jurídico, financiero ni psicológico.',
     privacy: 'Privacidad', privacyFile: 'privacidad.html', imprint: 'Impressum / aviso legal', by: 'Publicado por NSH Holding GmbH',
@@ -156,10 +162,11 @@ ${alt}
 </section>
 <section class="features">${x.features.map(([i, h, p]) => `<div class="feat"><div class="fi">${i}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</section>
 <section class="faq"><h2>${esc(x.faqH)}</h2>${x.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</section>
+<section class="readmore"><h2>${esc(x.readH)}</h2><div class="art-list">${x.read.map(([href, h, p]) => `<a class="art-card" href="${href}"><b>${esc(h)}</b><span>${esc(p)}</span></a>`).join('')}</div></section>
 <section class="support"><h2>${esc(x.supportH)}</h2><p>${esc(x.support)} <a href="mailto:support@baziacademy.app">support@baziacademy.app</a></p>
   <p class="small">${esc(x.disclaimer)}</p></section>
 </main>
-<footer>${esc(x.by)} · <a href="impressum.html">${esc(x.imprint)}</a> · <a href="${x.privacyFile}">${esc(x.privacy)}</a></footer>
+<footer>${esc(x.by)} · <a href="${{ en: 'press.html', de: 'de/presse.html', es: 'es/prensa.html' }[lang]}">${{ en: 'Press', de: 'Presse', es: 'Prensa' }[lang]}</a> · <a href="impressum.html">${esc(x.imprint)}</a> · <a href="${x.privacyFile}">${esc(x.privacy)}</a></footer>
 <script type="module">
   // Store buttons appear as soon as the links are filled in (www/js/store-links.js → app/js/store-links.js).
   import('./app/js/store-links.js').then(({ STORE_LINKS: L }) => {
@@ -176,6 +183,7 @@ ${alt}
 for (const lang of Object.keys(FILE)) fs.writeFileSync(path.join(docs, FILE[lang]), page(lang));
 const today = new Date().toISOString().slice(0, 10);
 const urls = ['', 'de.html', 'es.html', 'app/', 'impressum.html', 'privacy.html', 'datenschutz.html', 'privacidad.html'];
-fs.writeFileSync(path.join(docs, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+// sitemap.xml (with all content pages) is written by build-seo.cjs, which runs right after this script.
+require('child_process').execFileSync('node', [path.join(__dirname, 'build-seo.cjs')], { stdio: 'inherit' });
 fs.writeFileSync(path.join(docs, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
-console.log('Landing pages written: docs/index.html, docs/de.html, docs/es.html, sitemap.xml, robots.txt');
+console.log('Landing pages written: docs/index.html, docs/de.html, docs/es.html, robots.txt');

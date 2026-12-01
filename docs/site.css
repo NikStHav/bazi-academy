@@ -33,3 +33,31 @@ h2 { font-size: 26px; margin: 8px 0 14px; }
 .support { padding: 18px 0 8px; } .small { font-size: 14px; color: var(--muted); }
 footer { max-width: 1040px; margin: 24px auto 0; padding: 20px 16px 32px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); text-align: center; }
 .launch { display: inline-block; max-width: 620px; margin: 0 auto 22px; padding: 12px 16px; border-radius: 14px; background: color-mix(in srgb, var(--gold) 18%, var(--surface)); border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line)); font-size: 16px; }
+/* Content pages: articles, day pillars, press */
+.subnav { max-width: 1040px; margin: 0 auto; padding: 0 16px 6px; font-size: 14px; color: var(--muted); }
+.art { max-width: 760px; }
+.art h1 { font-size: clamp(26px, 5vw, 38px); margin: 10px 0 8px; } .art h2 { font-size: 22px; margin: 26px 0 8px; } .art h3 { font-size: 18px; margin: 18px 0 6px; }
+.art p, .art li { font-size: 17px; } .lead { font-size: 19px !important; color: var(--muted); }
+.crumbs { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
+.zh-big { font-family: "Noto Serif SC", "Songti SC", serif; color: var(--accent); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 18px 0; }
+.facts > div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.facts span { display: block; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; } .facts b { font-family: "Noto Serif SC", serif; font-size: 20px; color: var(--accent); margin-right: 6px; }
+.tip { background: color-mix(in srgb, var(--gold) 14%, var(--surface)); border-radius: 12px; padding: 12px 14px; }
+.cta-box { background: var(--surface); border: 2px solid var(--accent); border-radius: 18px; padding: 18px; margin: 26px 0; text-align: center; }
+.cta-box h2 { margin-top: 0; }
+.pnav { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 18px 0; font-size: 15px; }
+.dp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 18px 0; }
+.dp-card { display: flex; flex-direction: column; gap: 2px; padding: 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--text); }
+.dp-card .dp-zh { font: 600 26px "Noto Serif SC", "Songti SC", serif; color: var(--accent); } .dp-card small { color: var(--muted); font-size: 13px; line-height: 1.3; }
+.art-list { display: grid; gap: 12px; margin: 18px 0; }
+.art-card { display: block; padding: 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--text); }
+.art-card b { display: block; font-size: 18px; color: var(--accent); margin-bottom: 4px; } .art-card span { color: var(--muted); font-size: 15px; }
+.tbl { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; } .tbl th, .tbl td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl-wrap { overflow-x: auto; }
+.copy { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.dl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.dl { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--text); font-size: 14px; } .dl img { width: 100%; height: 140px; object-fit: contain; background: var(--surface-2); border-radius: 12px; }
+ul.more li { margin-bottom: 4px; }
+.tbl td, .tbl th { overflow-wrap: anywhere; hyphens: auto; }
+.facts-tbl th { white-space: nowrap; hyphens: none; overflow-wrap: normal; padding-right: 14px; }
