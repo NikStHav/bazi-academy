@@ -64,8 +64,9 @@ function build() {
   return { re, byWord };
 }
 
-/** Adds the dotted, tappable terms inside `root`. Returns how many were added. */
-export function linkTerms(root) {
+/** Adds the tappable terms inside `root`. Terms for which `isKnown(key)` is true stay tappable but get no line.
+ *  Returns how many underlined terms were added. */
+export function linkTerms(root, isKnown = () => false) {
   if (!root) return 0;
   matcher ??= build();
   const used = new WeakMap(); // scope element → Set of keys already linked there
@@ -89,12 +90,14 @@ export function linkTerms(root) {
       frag ??= document.createDocumentFragment();
       frag.append(text.slice(last, m.index));
       const span = document.createElement('span');
-      span.className = 'term-dot';
+      const known = isKnown(v.key);
+      span.className = known ? 'term-dot known' : 'term-dot';
+      span.dataset.tk = v.key;
       const [name, val] = v.attr.split('=');
       span.setAttribute(name, val.replace(/"/g, ''));
       span.setAttribute('role', 'button'); span.tabIndex = 0;
       span.textContent = m[1];
-      frag.append(span); last = m.index + m[1].length; added++;
+      frag.append(span); last = m.index + m[1].length; if (!known) added++;
     }
     if (frag) { frag.append(text.slice(last)); node.replaceWith(frag); }
   }

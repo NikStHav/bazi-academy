@@ -540,4 +540,8 @@ export const UI_3 = {
   "What does “{term}” mean?": "Was bedeutet „{term}“?",
   "Which term means: {short}": "Welcher Begriff bedeutet: {short}",
   "In English-language BaZi books: {name}": "In englischsprachigen BaZi-Büchern: {name}",
+  "Dotted words can be tapped for an explanation. The line disappears by itself once you have looked a word up twice or completed its lesson \u2013 the word stays tappable.": "Gepunktete Wörter kannst du antippen, um eine Erklärung zu sehen. Die Linie verschwindet von selbst, sobald du ein Wort zweimal nachgeschlagen oder seine Lektion abgeschlossen hast – antippen kannst du es weiterhin.",
+  "Off": "Aus",
+  "On": "An",
+  "Underline terms": "Begriffe unterstreichen",
 };

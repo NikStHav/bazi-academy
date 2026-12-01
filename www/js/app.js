@@ -182,6 +182,13 @@ function glossarySheet(id) {
     <h2 style="margin:6px 0 4px">${esc(g.term)}</h2><p><b>${esc(g.short)}</b></p><p>${g.text}</p>
     <p class="small">${l ? `<a href="#/lesson/${l.id}">📘 ${t('Open the lesson')}: ${esc(l.title)} ›</a><br>` : ''}<a href="#/glossary">📖 ${t('All terms')} ›</a></p>`;
 }
+// A term loses its dotted line once it is known: tapped twice, or its lesson is completed – or all lines are switched off.
+function termKnown(key) {
+  if (state.settings.termLines === false) return true;
+  if ((state.settings.termTaps?.[key] || 0) >= 2) return true;
+  const lesson = key.startsWith('tg:') ? 'tengods' : glossaryEntry(key.slice(2))?.lesson;
+  return !!(lesson && state.done[lesson]);
+}
 // One-time hint for the dotted, tappable terms.
 function showTermHint() {
   if (document.querySelector('.term-hint')) return;
@@ -191,7 +198,8 @@ function showTermHint() {
 function hideTermHint() { document.querySelector('.term-hint')?.remove(); if (!state.settings.termHint) { state.settings.termHint = true; save('settings'); } }
 document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('term-dot')) { e.preventDefault(); e.target.click(); } });
 document.addEventListener('click', (e) => {
-  if (e.target.closest('.term-dot')) hideTermHint();
+  const td = e.target.closest('.term-dot');
+  if (td) { hideTermHint(); const k = td.dataset.tk; if (k) { const taps = state.settings.termTaps ||= {}; taps[k] = (taps[k] || 0) + 1; save('settings'); } }
   const term = e.target.closest('[data-term]');
   if (term && !term.closest('.gl-list')) { e.preventDefault(); openSheet(glossarySheet(term.dataset.term)); return; }
 });
@@ -1168,6 +1176,9 @@ const routes = {
       <select id="lang-sel"><option value="auto" ${langSetting() === 'auto' ? 'selected' : ''}>${t('Automatic (phone language)')}</option>${Object.entries(LANGS).map(([k, v]) => `<option value="${k}" ${langSetting() === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
       <h3>${t('Appearance')}</h3>
       ${segHtml('th-sel', 'theme', THEMES(), state.settings.theme || 'auto')}
+      <h3>${t('Underline terms')}</h3>
+      ${segHtml('tl-sel', 'tl', [['on', t('On')], ['off', t('Off')]], state.settings.termLines === false ? 'off' : 'on')}
+      <p class="small muted" style="margin-top:6px">${t('Dotted words can be tapped for an explanation. The line disappears by itself once you have looked a word up twice or completed its lesson – the word stays tappable.')}</p>
       <h3>${t('Text size')}</h3>
       <div class="seg" id="ts-sel">${[['1', t('Normal')], ['1.15', t('Large')], ['1.3', t('Extra large')]].map(([v, n]) => `<button type="button" data-ts="${v}" class="${String(state.settings.textSize || 1) === v ? 'on' : ''}">${n}</button>`).join('')}</div>
 </div>
@@ -1210,6 +1221,8 @@ const routes = {
     $('#lang-sel').onchange = (e) => { setLang(e.target.value); location.reload(); };
     $('#ts-sel').onclick = (e) => { const b = e.target.closest('[data-ts]'); if (!b) return;
       state.settings.textSize = Number(b.dataset.ts); save('settings'); applyTextSize(); routes.about(); };
+    $('#tl-sel').onclick = (e) => { const b = e.target.closest('[data-tl]'); if (!b) return;
+      state.settings.termLines = b.dataset.tl === 'on'; save('settings'); routes.about(); };
     $('#th-sel').onclick = (e) => { const b = e.target.closest('[data-theme]'); if (!b) return;
       state.settings.theme = b.dataset.theme; save('settings'); applyTheme(); routes.about(); };
     $('#bk-import').onclick = () => $('#bk-file').click();
@@ -1758,7 +1771,7 @@ function router() {
   document.body.classList.toggle('on-about', name === 'about');
   document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('active', a.dataset.tab === tab));
   (routes[name] || routes.today)(arg ? decodeURIComponent(arg) : undefined);
-  if (!['glossary', 'quiz', 'welcome'].includes(name) && linkTerms(view) && !state.settings.termHint) showTermHint();
+  if (!['glossary', 'quiz', 'welcome'].includes(name) && linkTerms(view, termKnown) && !state.settings.termHint) showTermHint();
   if (WEB_BUILD && name !== 'welcome') view.insertAdjacentHTML('beforeend', webFooter());
   view.scrollTop = 0;
 }
