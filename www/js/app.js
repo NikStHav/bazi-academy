@@ -952,8 +952,8 @@ const routes = {
         <a class="btn secondary block" style="margin-top:10px" href="#/lesson/intro">${t("Start learning BaZi")}</a>`;
       return;
     }
-    const phoneLang = String(navigator.languages?.[0] || navigator.language || 'en').toLowerCase();
-    if (step === 'lang' || (!step && langSetting() === 'auto' && !phoneLang.startsWith('en'))) {
+    // The app starts in the phone's language (English if that isn't German or Spanish); the picker only opens on request.
+    if (step === 'lang') {
       const HEAD = { en: 'Choose your language', de: 'Sprache wählen', es: 'Elige tu idioma' };
       const NOTE = { en: 'You can change this anytime with the language button at the top right.', de: 'Du kannst das jederzeit mit dem Sprachknopf oben rechts ändern.', es: 'Puedes cambiarlo cuando quieras con el botón de idioma de arriba a la derecha.' };
       view.innerHTML = `<div class="card hero"><div class="big">八字</div><h2 style="margin:8px 0 4px">${HEAD[lang] || HEAD.en}</h2>
