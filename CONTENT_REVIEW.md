@@ -1,6 +1,6 @@
 # Content review – how BaZi Academy's content is checked
 
-There is no external proofreader. The calculations and the texts are checked in four ways instead. The same approach
+There is no external proofreader. The calculations and the texts are checked in four ways instead, none of which depends on outside opinions. The same approach
 is used in [I Ching Academy](https://github.com/NikStHav/iching-academy) and
 [Feng Shui Academy](https://github.com/NikStHav/feng-shui-academy).
 
@@ -38,12 +38,27 @@ the lessons say it clearly:
 - [ ] how the starting age of the luck pillars is rounded
 - [ ] year start at Li Chun (vs. Chinese New Year)
 
-## 4. The public is the proofreader
+## 4. Say which school, up front – and keep emails to a minimum
 
-- [ ] A **"Report an error"** link on every lesson and on the reading: an email to the support address with the
-      lesson or chart section and the app version filled in (built like `supportMailto()` in `www/js/app.js`).
-- [ ] Reports go into `docs/errata.md` (date, where, what, fixed in version). Fix in the next version.
-- [ ] Ask for corrections on the website and in the welcome flow ("Found something wrong? Tell us.").
+Other practitioners will often disagree because they follow another lineage, not because the app is wrong. So the
+app answers that question before anyone writes:
+
+- [ ] An **"About the sources"** page (Learn → About this course, and on the website): which school the app follows, the sources from `SOURCES.md`, and one
+      sentence: "Other lineages teach some points differently; the lessons name the main differences."
+- [ ] Each disputed point (§3) says in the lesson itself which view the app uses and that others exist.
+- There is **no "Report an error" link** and no call for corrections. The support address stays where it is (the
+  stores require one).
+- An email is acted on only if it shows a **factual error**: a typo, a wrong character or pinyin, a wrong number, a
+  calculation that differs from a published table. Those are fixed in the next version, collected in batches.
+- Everything else (another lineage, a personal view) gets the standard reply below, or none.
+
+Standard reply (EN): *Thank you for writing. The app follows the classical Ziping method; its sources are listed under "About the
+sources". Other lineages teach some points differently, and the app names the main differences. We correct factual
+errors, but we don't change the school the app follows.*
+
+Standard reply (DE): *Danke für Ihre Nachricht. Die App folgt der klassischen Ziping-Methode; ihre Quellen stehen unter „Über die
+Quellen". Andere Linien lehren manche Punkte anders, die App nennt die wichtigsten Unterschiede. Sachliche Fehler
+korrigieren wir, die Schule, der die App folgt, ändern wir nicht.*
 
 ## Wording check list
 
