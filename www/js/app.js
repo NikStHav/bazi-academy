@@ -1215,7 +1215,7 @@ const routes = {
       <button class="btn secondary block" id="reset">${t("Reset learning progress")}</button>
       <h3>${t('Legal notice (Impressum)')}</h3>
       <p class="small">${[PUBLISHER.company, PUBLISHER.street, PUBLISHER.city, PUBLISHER.country].map(esc).join('<br>')}</p>
-      <p class="small">${t('Represented by the managing director: {name}', { name: esc(PUBLISHER.director) })}<br>${t('Register: {reg}', { reg: esc(PUBLISHER.register) })}${PUBLISHER.vatId ? `<br>${t('VAT ID: {id}', { id: esc(PUBLISHER.vatId) })}` : ''}</p>
+      <p class="small">${t('Represented by the managing director: {name}', { name: esc(PUBLISHER.director) })}<br>${PUBLISHER.seat ? `${t('Registered seat: {seat}', { seat: esc(PUBLISHER.seat) })}<br>` : ''}${t('Register: {reg}', { reg: esc(PUBLISHER.register) })}${PUBLISHER.vatId ? `<br>${t('VAT ID: {id}', { id: esc(PUBLISHER.vatId) })}` : ''}</p>
       ${PUBLISHER.email || PUBLISHER.phone ? `<p class="small">${PUBLISHER.email ? `${t('Email:')} <a href="mailto:${esc(PUBLISHER.email)}">${esc(PUBLISHER.email)}</a>` : ''}${PUBLISHER.phone ? `<br>${t('Phone:')} ${esc(PUBLISHER.phone)}` : ''}</p>` : ''}
       <p class="small muted" style="text-align:center">${t('Version {v} · build {b}', { v: '1.0.0', b: BUILD })}</p></div>`;
     $('#bk-export').onclick = async () => {
