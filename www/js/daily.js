@@ -1,7 +1,7 @@
 // Daily reading ("Tageskarte"): today's day pillar read against the user's chart, in three layers –
 // a simple headline (stars, theme, do / avoid, lucky hours), the BaZi reasons behind it, and links for depth.
 import { STEMS, BRANCHES, ELEMENTS } from './data.js';
-import { tenGod, pillarsForNow, cycleIndex } from './bazi.js';
+import { tenGod, cycleIndex, baziDayDate } from './bazi.js';
 import { favourableElements, ELEMENT_ADVICE } from './reading.js';
 import { rate } from './forecast.js';
 import { dayInfo } from './almanac.js';
@@ -71,9 +71,12 @@ export const starsOf = (score) => (score >= 2 ? 5 : score >= 1 ? 4 : score >= 0 
  * The daily reading for `date`. `chart` is the user's computed chart or null.
  * Returns layer 1 (stars, theme, do, avoid, lucky) and the raw facts for the "why" layer.
  */
-export function dailyReading(chart, date = new Date()) {
-  const p = pillarsForNow(date).day;
-  const info = dayInfo(date.getFullYear(), date.getMonth() + 1, date.getDate(), chart);
+export function dailyReading(chart, date = new Date(), { ziHourNextDay = true } = {}) {
+  // One day for everything: the day pillar and the almanac both come from the BaZi day of `date`
+  // (from 23:00 the next day with the early Zi rule). Before, the pillar changed at 23:00 but the officer at midnight.
+  const day = baziDayDate(date, ziHourNextDay);
+  const info = dayInfo(day.getFullYear(), day.getMonth() + 1, day.getDate(), chart);
+  const p = info.pillars.day;
   const officer = info.officer;
   const index = cycleIndex(p.stem, p.branch);
   const hours = hoursOfDay(p, chart).filter((h) => h.lucky && h.branch >= 3 && h.branch <= 10).slice(0, 3);

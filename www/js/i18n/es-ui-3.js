@@ -653,5 +653,6 @@ export const UI_3 = {
   "My BaZi day card": "Mi tarjeta del día BaZi",
   "My day card – made with BaZi Academy": "Mi tarjeta del día – hecha con BaZi Academy",
   "Share my day": "Compartir mi día",
+  "After 23:00 the Zi hour has begun: in BaZi the next day has started.": "Después de las 23:00 ha empezado la hora Zi: en BaZi ya ha comenzado el día siguiente.",
   "Registered seat: {seat}": "Domicilio social: {seat}",
 };

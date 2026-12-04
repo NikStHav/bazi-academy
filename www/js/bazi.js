@@ -250,13 +250,22 @@ export function luckPillars(chart, gender) {
   return { forward, startAge: Math.round(startAge * 10) / 10, startYears, startMonths, pillars: list };
 }
 
-/** Pillars for an arbitrary instant (e.g. "today"). */
-export function pillarsForNow(date = new Date()) {
+/** Pillars for an arbitrary instant (e.g. "today"). ziHourNextDay: the day pillar changes at 23:00 (early Zi rule). */
+export function pillarsForNow(date = new Date(), ziHourNextDay = true) {
   const c = computeChart({
     year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate(),
-    hour: date.getHours(), minute: date.getMinutes(), tzOffset: -date.getTimezoneOffset() / 60, gender: 'm',
+    hour: date.getHours(), minute: date.getMinutes(), tzOffset: -date.getTimezoneOffset() / 60, gender: 'm', ziHourNextDay,
   });
   return c.pillars;
+}
+
+/**
+ * The BaZi day of an instant, as noon of its calendar date. With the early Zi rule (ziHourNextDay) the BaZi day
+ * starts at 23:00, so from 23:00 an instant belongs to the next calendar date. Every day-level value of a screen
+ * (day pillar, day officer, clash, lucky hours, day card) should use this one date.
+ */
+export function baziDayDate(date = new Date(), ziHourNextDay = true) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + (ziHourNextDay && date.getHours() >= 23 ? 1 : 0), 12);
 }
 
 /** List of the 12 Jie terms of a Gregorian year with their UTC instants. */

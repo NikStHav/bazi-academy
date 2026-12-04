@@ -35,3 +35,15 @@ test('reading without a chart uses the almanac only', () => {
   assert.ok(r.theme.do.length >= 1 && r.stars >= 2 && r.stars <= 5);
   assert.equal(sectorElement(0), STEMS[0].el);
 });
+
+test('one day for the whole day card: pillar and officer change together at 23:00 (early Zi) or midnight', async () => {
+  const { pillarName, baziDayDate } = await import('../www/js/bazi.js');
+  for (let i = 0; i < 60; i++) for (const [h, m] of [[22, 59], [23, 0], [23, 30], [0, 30]]) for (const zi of [true, false]) {
+    const d = new Date(2027, 0, 1 + i, h, m);
+    const r = dailyReading(chart, d, { ziHourNextDay: zi });
+    assert.equal(pillarName(r.pillar), pillarName(r.info.pillars.day), `${d} zi=${zi}`);
+    assert.equal(pillarName(r.pillar), pillarName(pillarsForNow(d, zi).day), `matches the pillars of now: ${d} zi=${zi}`);
+  }
+  assert.equal(baziDayDate(new Date(2026, 11, 31, 23, 30), true).getFullYear(), 2027);
+  assert.equal(baziDayDate(new Date(2026, 11, 31, 23, 30), false).getDate(), 31);
+});

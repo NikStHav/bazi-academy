@@ -1,7 +1,7 @@
 import { STEMS, BRANCHES, ELEMENTS, TEN_GODS, JIE_TERMS } from './data.js';
 import { t, lang, LOCALE, LANGS, langSetting, setLang } from './i18n.js';
 import { LESSONS } from './lessons.js';
-import { computeChart, tenGod, pillarName, pillarPinyin, pillarFromIndex, pillarsForNow, jieTermsOfYear,
+import { computeChart, tenGod, pillarName, pillarPinyin, pillarFromIndex, pillarsForNow, jieTermsOfYear, baziDayDate,
   SEASON_PHASES, PILLAR_KEYS, PILLAR_LABEL } from './bazi.js';
 import { CATEGORIES, makeRound, categoryOpen, CATEGORY_LESSON } from './quiz.js';
 import { buildReading, namedChars } from './reading.js';
@@ -759,21 +759,28 @@ const routes = {
   today() {
     setTitle(t('Today'));
     const now = new Date();
-    const p = pillarsForNow(now);
+    const zi = state.settings.ziHourNextDay !== false;
+    // The BaZi day: from 23:00 (early Zi rule) the next calendar day. Every day-level value below uses it.
+    const bday = baziDayDate(now, zi);
+    const rolled = bday.getDate() !== now.getDate();
+    const p = pillarsForNow(now, zi);
     const mine = state.charts.find((c) => c.mine);
     const terms = [...jieTermsOfYear(now.getFullYear()), ...jieTermsOfYear(now.getFullYear() + 1)];
     const nextTerm = terms.find((x) => x.ms > now.getTime());
     const nextIdx = JIE_TERMS.findIndex((j) => j.lon === nextTerm.lon);
     const pseudo = { pillars: p, dayMaster: p.day.stem };
     const myC = mine ? computeChart({ ...mine.input, ziHourNextDay: state.settings.ziHourNextDay }) : null;
-    const lToday = lunarDate(now.getFullYear(), now.getMonth() + 1, now.getDate());
+    const lToday = lunarDate(bday.getFullYear(), bday.getMonth() + 1, bday.getDate());
     const mToday = moonAge(now.getTime());
-    const daily = dailyReading(myC, now);
-    const alm = dayInfo(now.getFullYear(), now.getMonth() + 1, now.getDate(), myC);
+    const daily = dailyReading(myC, now, { ziHourNextDay: zi });
+    const alm = dayInfo(bday.getFullYear(), bday.getMonth() + 1, bday.getDate(), myC);
+    // The journal rates the calendar day the person lived, so it keeps that day's own reading.
+    const lived = rolled ? dailyReading(myC, new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12), { ziHourNextDay: zi }) : daily;
     const luckyH = hoursOfDay(p.day, myC).filter((x) => x.lucky);
     const moreOpen = !!state.settings.todayMore;
     view.innerHTML = `${dayCardHtml(daily, mine)}
-      <div class="card today-brief"><h3 style="margin-top:0">${now.toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long' })}</h3>
+      <div class="card today-brief"><h3 style="margin-top:0">${bday.toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long' })}</h3>
+        ${rolled ? `<p class="small muted" style="margin-top:-4px">${t('After 23:00 the Zi hour has begun: in BaZi the next day has started.')}</p>` : ''}
         <p><span class="officer r-${alm.officer.rating}">${alm.officer.zh}</span> <b>${t('{name} day', { name: alm.officer.name })}</b> – ${RATING_LABEL[alm.officer.rating]}<br>
         <span class="small"><b>${t("Good for:")}</b> ${alm.officer.good}</span></p>
         <p class="small" style="margin-bottom:0"><b>${t('Lucky hours today:')}</b> ${luckyH.map((x) => `${x.range} ${BRANCHES[x.branch].animal}`).join(' · ') || '–'}</p></div>
@@ -781,14 +788,14 @@ const routes = {
       ${journalCardHtml(now)}
       <details class="today-more" id="today-more" ${moreOpen ? 'open' : ''}><summary class="card more-sum"><span><b>${t('More about today')}</b><br>
         <span class="small muted">${t('Pillars of the day, Chinese clock, almanac, solar term and more')}</span></span></summary>
-      <div class="card"><h2 style="margin-top:0">${now.toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</h2>
+      <div class="card"><h2 style="margin-top:0">${bday.toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</h2>
       <p style="margin-top:-4px"><a href="#/calendar" style="text-decoration:none"><span style="font-family:var(--serif)">${lToday ? lToday.label : ''}</span> · ${mToday.icon} ${mToday.illumination}% · ${t('Lunar calendar')} ›</a></p>
       ${pillarsHtml(pseudo, false).replace(t('Day Master'), t('Day'))}
       ${detailed() ? `<p class="small muted">${t("Ten Gods above are shown relative to today’s day stem.")}</p>` : ''}</div>
-      ${clockCard(now, myC)}
+      ${clockCard(now, myC, zi)}
       ${mine ? `<a class="card premium-banner" href="#/influences/${mine.id}"><span class="pb-icon">🧭</span><span><b>${t('Influences')}</b> · ${t('any date measured against your chart')}</span><span class="pb-go">›</span></a>` : ''}
       ${mine ? `<a class="card premium-banner" href="#/forecast/${mine.id}"><span class="pb-icon">📅</span><span><b>${t('Your year ahead {y}', { y: baziYearOf(now) })}</b> · ${t('{p} year and its 12 months', { p: pillarName(pillarFromIndex(baziYearOf(now) - 4)) })}</span><span class="pb-go">›</span></a>` : ''}
-      ${almanacCard(now, myC)}
+      ${almanacCard(bday, myC)}
       ${notifyCard()}
       <div class="card"><h3 style="margin-top:0">${t("Next solar term")}</h3>
         <p><span style="font-family:var(--serif);font-size:22px">${nextTerm.zh}</span> ${nextTerm.name}<br>
@@ -796,9 +803,9 @@ const routes = {
       <div class="card"><h3 style="margin-top:0">${t("Character of the day")}</h3>${stemSheet(p.day.stem)}</div></details>`;
     $('#today-more').addEventListener('toggle', (e) => { state.settings.todayMore = e.target.open; save('settings'); });
     bindNotifyCard();
-    bindClock(now, myC);
-    bindDayCard(daily, now);
-    bindJournalCard(now, daily);
+    bindClock(now, myC, zi);
+    bindDayCard(daily, bday);
+    bindJournalCard(now, lived);
   },
 
   match(aId) {
@@ -1448,8 +1455,8 @@ function clockSvg(hours, cur) {
     <text x="120" y="136" text-anchor="middle" class="c-small">${hours[cur].range}</text></svg>`;
 }
 
-function clockCard(now, mine) {
-  const day = pillarsForNow(now).day;
+function clockCard(now, mine, zi = true) {
+  const day = pillarsForNow(now, zi).day;
   const hours = hoursOfDay(day, mine);
   const cur = hourBranchOf(now.getHours());
   const h = hours[cur];
@@ -1463,11 +1470,11 @@ function clockCard(now, mine) {
       <a href="javascript:void 0" id="clock-more">${t('All 12 hours')}</a></p></div>`;
 }
 
-function bindClock(now, mine) {
+function bindClock(now, mine, zi = true) {
   const more = $('#clock-more');
   if (!more) return;
   more.onclick = () => {
-    const hours = hoursOfDay(pillarsForNow(now).day, mine);
+    const hours = hoursOfDay(pillarsForNow(now, zi).day, mine);
     openSheet(`<h2 style="margin-top:0">${t('The 12 hours of today')}</h2><p class="small muted">${t('Yellow Path hours (黄道) are traditionally auspicious; hours that clash the day or your chart are best avoided for important beginnings.')}</p>
       <div class="alm-list">${hours.map((x) => `<div class="alm-row ${x.lucky ? 'r-best' : x.deity.good && !x.dayClash ? 'r-fair' : 'r-bad'}" style="cursor:default">
         <span class="alm-date">${x.range} · <span style="font-family:var(--serif)">${x.label}</span></span>
